@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK Official - VIP Services</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#fff;margin:0;padding:0;text-align:center}
+header{padding:25px;background:linear-gradient(90deg,#ff0055,#7a00ff)}
+header h1{margin:0;font-size:32px}header p{opacity:.9}
+.box{background:#1c1c2e;margin:15px;padding:18px;border-radius:15px;text-align:left}
+.box h3{margin:0 0 8px;color:#ffcc00}
+select,input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+button{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+.lang{position:fixed;top:10px;right:10px;background:#fff;color:#000;padding:8px 12px;border-radius:20px;border:none;width:auto;font-size:13px}
+footer{padding:20px;opacity:.7;font-size:13px}
+.price{color:#00ff88;font-weight:bold}
+</style></head>
+<body>
+<header><h1>👑 KK OFFICIAL</h1><p>VIP Services - Fast & Trusted</p><p>WhatsApp: 03012204848</p></header>
+
+<div class="box"><h3>💻 Website / App Development</h3><p>Professional Website & App for your business.</p><p class="price">Starting from Rs. 5,000</p></div>
+<div class="box"><h3>🤖 AI Bot - WhatsApp / Telegram</h3><p>Auto Reply Bot for your business 24/7.</p><p class="price">Starting from Rs. 3,000</p></div>
+<div class="box"><h3>📢 Ads Creator</h3><p>Professional Ads for TikTok, Facebook & Instagram.</p><p class="price">Starting from Rs. 1,500</p></div>
+<div class="box"><h3>🌐 Domain Search & Buy</h3><p>.com / .pk Domain - Search & Buy Easily.</p><p class="price">Starting from Rs. 2,500 / Year</p></div>
+
+<div class="box">
+<h3>🛒 Place Your Order</h3>
+<select id="service">
+<option>TikTok Followers</option>
+<option>Instagram Followers</option>
+<option>YouTube Subscribers</option>
+<option>Facebook Followers</option>
+<option>Website / App Development</option>
+<option>AI Bot - WhatsApp / Telegram</option>
+<option>Ads Creator</option>
+<option>Domain Search & Buy</option>
+</select>
+<input id="qty" type="number" placeholder="Quantity - e.g. 1000">
+<input id="name" type="text" placeholder="Your Name">
+<input id="num" type="tel" placeholder="Your WhatsApp Number 03xx-xxxxxxx">
+<button onclick="order()">Order on WhatsApp ✅</button>
+</div>
+
+<footer>© 2026 KK Official - All Rights Reserved<br>kkofficialpk.github.io</footer>
+
+<script>
+function order(){
+let s=document.getElementById('service').value;
+let q=document.getElementById('qty').value;
+let n=document.getElementById('name').value;
+let p=document.getElementById('num').value;
+if(!q||!n){alert('Please enter Quantity and Name!');return;}
+let msg="Hello KK Official! I want to order:%0A Service: "+s+"%0A Quantity: "+q+"%0A Name: "+n+"%0A Number: "+p;
+window.open("https://wa.me/923012204848?text="+msg);
+}
+</script>
+</body></html>

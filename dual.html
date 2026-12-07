@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK Official - Roman / English</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#fff;margin:0;text-align:center}
+header{padding:25px;background:linear-gradient(90deg,#ff0055,#7a00ff)}
+.box{background:#1c1c2e;margin:15px;padding:18px;border-radius:15px;text-align:left}
+select,input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+button{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+#langBtn{background:#fff;color:#000;width:auto;padding:10px 18px;border-radius:20px;margin-top:10px}
+</style></head>
+<body>
+<header><h1>👑 KK OFFICIAL</h1>
+<p id="sub">VIP Services - Fast & Trusted / VIP Services - Tez & Trusted</p>
+<button id="langBtn" onclick="toggleLang()">🌐 Switch: Roman / English</button>
+</header>
+
+<div class="box"><h3 id="t1">💻 Website / App</h3><p id="d1">Professional Website & App / Professional Website & App Apke Business Ke Liye</p></div>
+<div class="box"><h3 id="t2">🤖 AI Bot - WhatsApp / Telegram</h3><p id="d2">Auto Reply Bot 24/7 / Auto Reply Bot 24 Ghante</p></div>
+<div class="box"><h3 id="t3">📢 Ads Creator</h3><p id="d3">Professional Ads / Professional Ads TikTok, Facebook Ke Liye</p></div>
+<div class="box"><h3 id="t4">🌐 Domain Search & Buy</h3><p id="d4">.com / .pk Domain / .com / .pk Domain Search & Buy Karo</p></div>
+
+<div class="box">
+<h3 id="ord">🛒 Order Karo / Place Order</h3>
+<select id="service"><option>TikTok Followers</option><option>Instagram Followers</option><option>YouTube Subscribers</option><option>Website / App</option><option>AI Bot</option><option>Ads Creator</option><option>Domain</option></select>
+<input id="qty" type="number" placeholder="Quantity / Miqdar - e.g. 1000">
+<input id="name" type="text" placeholder="Apna Naam / Your Name">
+<input id="num" type="tel" placeholder="WhatsApp Number 03xx-xxxxxxx">
+<button onclick="order()">Order on WhatsApp ✅</button>
+</div>
+<footer>© 2026 KK Official</footer>
+<script>
+let isEng=false;
+function toggleLang(){
+isEng=!isEng;
+document.getElementById('langBtn').innerText=isEng?"🌐 Switch: English / Roman":"🌐 Switch: Roman / English";
+document.getElementById('sub').innerText=isEng?"VIP Services - Fast & Trusted":"VIP Services - Tez & Trusted";
+document.getElementById('t1').innerText=isEng?"💻 Website / App Development":"💻 Website / App Banwayein";
+document.getElementById('t2').innerText=isEng?"🤖 AI Bot - WhatsApp / Telegram":"🤖 AI Bot - WhatsApp / Telegram";
+document.getElementById('ord').innerText=isEng?"🛒 Place Your Order":"🛒 Order Karo";
+}
+function order(){
+let s=document.getElementById('service').value;
+let q=document.getElementById('qty').value;
+let n=document.getElementById('name').value;
+let p=document.getElementById('num').value;
+if(!q||!n){alert('Please Quantity aur Naam likho! / Please enter Quantity and Name!');return;}
+let msg="Hello KK Official! Order:%0A Service: "+s+"%0A Quantity: "+q+"%0A Name: "+n+"%0A Number: "+p;
+window.open("https://wa.me/923012204848?text="+msg);
+}
+</script>
+</body></html>
