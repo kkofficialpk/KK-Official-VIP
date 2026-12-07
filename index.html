@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KK OFFICIAL VIP — Social Media Services</title>
+<meta name="theme-color" content="#00e676">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{kkgreen:'#00e676',kkgold:'#FFE066'}}}}</script>
+<style>
+body{background-color:#060608;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+select{background-color:#121212;color:#f0f0f0;border:1px solid #2a2a2a;border-radius:.75rem;padding:.75rem 2.5rem .75rem 1rem;width:100%;font-size:1rem;outline:none;appearance:none;background-image:url("data:image/svg+xml;utf8,[STRIPPED]");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.2rem}
+select:focus{border-color:#00e676}
+input{background-color:#121212;color:#fff;border:1px solid #2a2a2a;border-radius:.75rem;padding:.75rem 1rem;width:100%;font-size:1rem;outline:none}
+input:focus{border-color:#00e676}input.error{border-color:#ff4d4d}
+.error-msg{color:#ff6b6b;font-size:.75rem;margin-top:.25rem;display:none}.error-msg.show{display:block}
+label{color:#FFE066;font-size:.8rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.25rem;display:block}
+.receipt-box{background:#0f0f12;border:1px solid #00e676;border-radius:1rem;padding:1rem}
+.modal-overlay{background:rgba(6,6,8,.92);backdrop-filter:blur(4px)}.modal-card{transform:scale(.92);opacity:0;transition:transform .25s ease,opacity .25s ease}.modal-overlay.show .modal-card{transform:scale(1);opacity:1}.modal-overlay.hidden{display:none}
+.summary-card{background:linear-gradient(135deg,rgba(0,230,118,.08),rgba(255,224,102,.06));border:1px solid rgba(0,230,118,.3)}
+.sticky-submit{position:sticky;bottom:0;padding:.75rem 0 .5rem;background:linear-gradient(to top,#060608 60%,transparent);z-index:30}
+.order-item{background:#0d0d12;border:1px solid #1e1e28;border-radius:.75rem;padding:.6rem .75rem}
+.btn-copy{background:#1a1a22;border:1px solid #2e2e3a;color:#FFE066;padding:.25rem .6rem;border-radius:.5rem;font-size:.7rem;font-weight:700}.btn-copy.copied{background:#00e676;color:#000}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height .3s ease}.accordion-content.open{max-height:800px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px dashed #1e1e28;font-size:.85rem}
+.gallery-scroll{display:flex;gap:.75rem;overflow-x:auto;padding-bottom:.5rem;scroll-snap-type:x mandatory}.gallery-item{flex:0 0 160px;scroll-snap-align:start;border-radius:.75rem;overflow:hidden;border:1px solid #1e1e28;background:#0d0d12}
+.gallery-visual{height:90px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}.gallery-caption{padding:.35rem .5rem;font-size:.65rem;color:#FFE066;text-align:center;font-weight:600}
+.lang-toggle{display:inline-flex;background:#121218;border:1px solid #2a2a3a;border-radius:999px;padding:2px;font-size:.65rem}.lang-toggle button{padding:.2rem .6rem;border-radius:999px;color:#888;font-weight:600}.lang-toggle button.active{background:#00e676;color:#060608}
+.tiktok-card{background:#0d0d12;border:1px solid #1e1e28;border-radius:.75rem;padding:.6rem .75rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.tiktok-btn{background:#000;border:1px solid #fff;color:#fff;font-size:.7rem;font-weight:700;padding:.4rem .7rem;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body class="text-white min-h-screen flex items-start justify-center p-4 pt-6 pb-24">
+<div class="w-full max-w-md mx-auto">
+<div class="flex justify-end items-center mb-4 text-[11px]"><a href="https://t.me/kkofficialpk" target="_blank" class="text-kkgold">Telegram Try Karo ↗</a></div>
+<div class="text-center mb-5">
+<h1 class="text-3xl font-extrabold tracking-tight"><span class="text-kkgreen">KK</span> <span class="text-white">OFFICIAL</span> <span class="text-kkgold">VIP</span></h1>
+<div class="h-1 w-16 bg-kkgreen mx-auto mt-2 rounded-full"></div>
+<p id="subTitle" class="text-gray-400 text-sm mt-3">Social Media Services Provider — Fill the form</p>
+<div class="flex justify-center gap-2 mt-3 flex-wrap text-[11px] text-gray-300"><span class="bg-[#121218] border border-[#22222e] rounded-full px-2.5 py-1">⚡ Fast Delivery</span><span class="bg-[#121218] border border-[#22222e] rounded-full px-2.5 py-1">🔒 100% Safe</span><span class="bg-[#121218] border border-[#22222e] rounded-full px-2.5 py-1">💬 24/7 Support</span></div>
+<p id="orderCounter" class="text-[11px] text-gray-500 mt-2">🔥 Loading orders…</p>
+<div class="flex justify-center mt-3"><div class="lang-toggle"><button id="langEN" class="active">EN</button><button id="langUR">اردو / Roman</button></div></div>
+</div>
+<div class="mb-4 bg-[#0d0d12] border border-[#1e1e28] rounded-xl p-4">
+<div class="flex items-center justify-between mb-1"><h2 id="tiktokTitle" class="text-sm font-bold">🎵 Follow Us On TikTok</h2><span class="text-[10px] bg-[#00e676] text-black font-bold px-2 py-0.5 rounded-full">FOLLOW = DISCOUNT 🔥</span></div>
+<p id="tiktokDesc" class="text-[11px] text-gray-400 mb-3">Follow kar ke screenshot WhatsApp pe bhejo — Order pe extra discount milega! 😁</p>
+<div class="tiktok-card mb-2"><div class="flex items-center gap-2 min-w-0"><div class="w-9 h-9 rounded-full bg-black border border-white flex items-center justify-center text-lg shrink-0">🎵</div><div class="min-w-0"><p class="text-sm font-bold truncate">@khurramkhakwani</p><p class="text-[10px] text-gray-500 truncate">Khurram Khakwani • Main Account</p></div></div><a href="https://www.tiktok.com/@khurramkhakwani" target="_blank" class="tiktok-btn">+ Follow</a></div>
+<div class="tiktok-card mb-2"><div class="flex items-center gap-2 min-w-0"><div class="w-9 h-9 rounded-full bg-black border border-white flex items-center justify-center text-lg shrink-0">🎵</div><div class="min-w-0"><p class="text-sm font-bold truncate">@naqashbutt288</p><p class="text-[10px] text-gray-500 truncate">Naqash Butt • 2nd Account</p></div></div><a href="https://www.tiktok.com/@naqashbutt288" target="_blank" class="tiktok-btn">+ Follow</a></div>
+<div class="tiktok-card"><div class="flex items-center gap-2 min-w-0"><div class="w-9 h-9 rounded-full bg-black border border-white flex items-center justify-center text-lg shrink-0">🎵</div><div class="min-w-0"><p class="text-sm font-bold truncate">@tawakkal.tv</p><p class="text-[10px] text-gray-500 truncate">Tawakkal TV • 3rd Account</p></div></div><a href="https://www.tiktok.com/@tawakkal.tv" target="_blank" class="tiktok-btn">+ Follow</a></div>
+<p class="text-[10px] text-gray-500 text-center mt-3">👆 3no ko follow karo — Screenshot bhejo — Discount lo!</p>
+</div>
+<div class="mb-4">
+<button id="priceToggle" class="w-full flex items-center justify-between text-sm text-gray-300 bg-[#0d0d12] border border-[#1e1e28] rounded-xl px-4 py-3"><span id="priceTitle">💰 Price List — All Services</span><span id="priceChevron" class="text-kkgold">▼</span></button>
+<div id="priceContent" class="accordion-content"><div class="mt-2 bg-[#0d0d12] border border-[#1e1e28] rounded-xl p-4 text-sm">
+<p class="text-kkgold font-bold text-xs uppercase mb-1">Instagram / TikTok / Facebook</p>
+<div class="price-row"><span>Followers</span><span class="text-kkgreen font-semibold">500 — Rs.750</span></div>
+<div class="price-row"><span></span><span class="text-kkgreen font-semibold">1000 — Rs.1500</span></div>
+<div class="price-row"><span></span><span class="text-kkgreen font-semibold">5000 — Rs.6500</span></div>
+<div class="price-row"><span>Likes</span><span class="text-kkgreen font-semibold">500 — Rs.750</span></div>
+<div class="price-row"><span></span><span class="text-kkgreen font-semibold">1000 — Rs.1500</span></div>
+<div class="price-row"><span></span><span class="text-kkgreen font-semibold">5000 — Rs.6500</span></div>
+<div class="price-row"><span>Views</span><span class="text-kkgreen font-semibold">500 — Rs.750</span></div>
+<div class="price-row"><span></span><span class="text-kkgreen font-semibold">1000 — Rs.1500</span></div>
+<div class="price-row"><span></span><span class="text-kkgreen font-semibold">5000 — Rs.6500</span></div>
+<p class="text-[10px] text-gray-500 mt-3 text-center">* Prices may vary — final rate WhatsApp par confirm hoga.</p>
+</div></div>
+</div>
+<div class="mb-5">
+<button id="galleryToggle" class="w-full flex items-center justify-between text-sm text-gray-300 bg-[#0d0d12] border border-[#1e1e28] rounded-xl px-4 py-3"><span>📸 Before / After Results</span><span id="galleryChevron" class="text-kkgold">▼</span></button>
+<div id="galleryContent" class="accordion-content"><div class="mt-2 bg-[#0d0d12] border border-[#1e1e28] rounded-xl p-3">
+<div class="gallery-scroll">
+<div class="gallery-item"><div class="gallery-visual bg-[#121212] text-gray-500">500 →</div><div class="gallery-caption">Before — 500 Followers</div></div>
+<div class="gallery-item"><div class="gallery-visual bg-[#00e676] text-black">1000 ✓</div><div class="gallery-caption">After — 1000 Followers</div></div>
+<div class="gallery-item"><div class="gallery-visual bg-[#121212] text-gray-500">1K ♥</div><div class="gallery-caption">Before — 1000 Likes</div></div>
+<div class="gallery-item"><div class="gallery-visual bg-[#FFE066] text-black">5K ✓</div><div class="gallery-caption">After — 5000 Views</div></div>
+</div>
+<p class="text-[10px] text-gray-500 mt-2 text-center">* Real client results.</p>
+</div></div>
+</div>
+<div class="bg-[#0d0d12] rounded-2xl p-5 border border-[#1e1e28] shadow-xl">
+<div class="mb-4"><label for="name" id="labelName">Name</label><input type="text" id="name" placeholder="Your full name" autocomplete="name"><p class="error-msg" id="nameError">Please enter your name</p></div>
+<div class="mb-4"><label for="contact" id="labelContact">Contact #</label><input type="tel" id="contact" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="numeric"><p class="error-msg" id="contactError">Enter valid 11-digit number (e.g. 03001234567)</p></div>
+<div class="mb-4"><label for="platform" id="labelPlatform">Platform</label><select id="platform"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option></select></div>
+<div class="mb-4"><label for="service" id="labelService">Service</label><select id="service"><option>Followers</option><option>Likes</option><option>Views</option></select></div>
+<div class="mb-4"><label for="package" id="labelPackage">Package</label><select id="package"><option value="500 - Rs.750">500 — Rs.750</option><option value="1000 - Rs.1500">1000 — Rs.1500</option><option value="5000 - Rs.6500">5000 — Rs.6500 💰 Best Value</option></select><p class="text-[11px] text-kkgold mt-1">🔥 5000 package — Best Value</p></div>
+<div class="mb-4"><label for="tiktokUser" id="labelTiktok">Your TikTok Username (Optional - For Discount)</label><input type="text" id="tiktokUser" placeholder="@your_tiktok_id - Follow kiya hai to likho"></div>
+<div class="summary-card rounded-xl p-3 mb-5"><p class="text-[10px] uppercase tracking-wider text-gray-400 mb-1" id="summaryTitle">Order Summary</p><p class="text-sm"><span id="sumPlatform" class="text-kkgreen font-semibold">Instagram</span> <span class="text-gray-500">·</span> <span id="sumService" class="text-kkgreen font-semibold">Followers</span></p><p class="text-sm mt-0.5"><span class="text-gray-400" id="summaryPkgLabel">Package:</span> <span id="sumPackage" class="text-kkgold font-bold">500 — Rs.750</span></p></div>
+</div>
+<div class="sticky-submit">
+<button id="submitBtn" class="w-full bg-kkgreen text-black font-bold text-lg py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]"><span id="submitText">Submit Order on WhatsApp</span></button>
+<button id="inquiryBtn" class="w-full bg-[#121218] border border-[#FFE066] text-[#FFE066] font-semibold text-sm py-2.5 rounded-xl mt-2">Quick Inquiry — Ask First</button>
+<p id="submitNote" class="text-gray-500 text-xs text-center mt-2">Order opens in WhatsApp — final price confirmed there.</p>
+<p class="text-gray-500 text-[11px] text-center mt-1">WhatsApp nahi khul raha? <a href="https://t.me/kkofficialpk" target="_blank" class="text-kkgold underline">Telegram Try Karo</a></p>
+</div>
+<div class="mt-5"><button id="historyToggle" class="w-full flex items-center justify-between text-sm text-gray-300 bg-[#0d0d12] border border-[#1e1e28] rounded-xl px-4 py-3"><span>📋 My Orders <span id="historyCount" class="text-kkgreen font-bold">(0)</span></span><span id="historyChevron" class="text-kkgold">▼</span></button><div id="historyBox" class="hidden mt-2 space-y-2 max-h-64 overflow-y-auto pr-1"></div></div>
+<p class="text-center text-[#4a4a5a] text-[11px] mt-6">KK OFFICIAL VIP — Social Media Services Provider • 0301-2204848 • Telegram @kkofficialpk</p>
+</div>
+<div id="orderModal" class="fixed inset-0 flex items-center justify-center p-4 z-50 modal-overlay hidden"><div class="modal-card bg-[#0f0f16] border border-kkgreen rounded-2xl w-full max-w-sm p-5 shadow-2xl">
+<div class="flex justify-between items-center mb-3"><div class="w-8"></div><h2 id="modalTitle" class="text-kkgreen font-bold text-lg text-center flex-1">✅ Order Submit Ho Gaya!</h2><button id="closeModalBtn" class="text-gray-400 text-2xl w-8 text-right">&times;</button></div>
+<div class="receipt-box text-center mb-4"><p class="text-xs text-gray-400 uppercase">Receipt</p><div class="flex items-center justify-center gap-2 mt-1"><p id="orderIdDisplay" class="text-kkgold text-2xl font-mono font-bold">#KK-00000</p><button id="copyIdBtn" class="btn-copy">📋 Copy</button></div><p class="text-sm text-gray-300 mt-2">Order ID generated successfully.</p></div>
+<div class="bg-kkgold/10 border-l-4 border-kkgold p-3 rounded-r-xl mb-4"><p class="text-kkgold text-sm font-semibold">⚠️ Kami Peshi / Discount Possible Hai! Final Price WhatsApp Pe Confirm Hoga.</p></div>
+<div id="waFallback" class="hidden mb-3 text-center"><p class="text-xs text-gray-400 mb-2">WhatsApp nahi khula? Yahan se try karein:</p><div class="flex gap-2 justify-center"><a id="retryWaLink" href="#" target="_blank" class="btn-copy">↻ Retry WhatsApp</a><button id="copyMsgBtn" class="btn-copy">📋 Copy Message</button></div></div>
+<button id="shareBtn" class="w-full bg-[#1a1a22] border border-[#2e2e3a] text-gray-200 text-sm py-2.5 rounded-xl mb-2">🔗 Share with Friends</button>
+<p class="text-center text-gray-400 text-xs">Aapki order details WhatsApp par bhej di gayi hain.</p>
+</div></div>
+<script>
+(function(){
+const BRAND='KK'; const BRAND_NAME='KK OFFICIAL VIP';
+const WHATSAPP_NUMBER='923012204848';
+const STORAGE_KEY='kkOrders',FORM_KEY='kkFormData',COUNTER_KEY='kkOrderCount',BASE_COUNT=1247;
+const $=id=>document.getElementById(id);
+const nameInput=$('name'),contactInput=$('contact'),platformSelect=$('platform'),serviceSelect=$('service'),packageSelect=$('package'),tiktokInput=$('tiktokUser'),submitBtn=$('submitBtn'),submitText=$('submitText'),inquiryBtn=$('inquiryBtn'),modal=$('orderModal'),orderIdDisplay=$('orderIdDisplay'),copyIdBtn=$('copyIdBtn'),waFallback=$('waFallback'),retryWaLink=$('retryWaLink'),copyMsgBtn=$('copyMsgBtn'),shareBtn=$('shareBtn'),orderCounter=$('orderCounter'),historyBox=$('historyBox'),historyCount=$('historyCount');
+let lastOrder=null, currentLang='EN';
+const LANG={
+EN:{subTitle:'Social Media Services Provider — Fill the form',tiktokTitle:'🎵 Follow Us On TikTok',tiktokDesc:'Follow kar ke screenshot WhatsApp pe bhejo — Order pe extra discount milega! 😁',priceTitle:'💰 Price List — All Services',labelName:'Name',labelContact:'Contact #',labelPlatform:'Platform',labelService:'Service',labelPackage:'Package',labelTiktok:'Your TikTok Username (Optional - For Discount)',summaryTitle:'Order Summary',summaryPkgLabel:'Package:',submitText:'Submit Order on WhatsApp',inquiryText:'Quick Inquiry — Ask First',submitNote:'Order opens in WhatsApp — final price confirmed there.',modalTitle:'✅ Order Submit Ho Gaya!',namePh:'Your full name',contactPh:'03XX XXXXXXX',tiktokPh:'@your_tiktok_id - Follow kiya hai to likho'},
+UR:{subTitle:'Social Media Services Provider — Form Bharo',tiktokTitle:'🎵 TikTok Pe Follow Karo',tiktokDesc:'Follow kar ke screenshot WhatsApp pe bhejo — Order pe extra discount milega! 😁',priceTitle:'💰 Price List — Saari Services',labelName:'Apna Naam Likho',labelContact:'Apna Number',labelPlatform:'Platform',labelService:'Service',labelPackage:'Package',labelTiktok:'TikTok Username (Discount Ke Liye)',summaryTitle:'Order Summary',summaryPkgLabel:'Package:',submitText:'WhatsApp Pe Order Karo',inquiryText:'Pehle Poocho — Quick Inquiry',submitNote:'Order WhatsApp me khulega — Final price wahan confirm hogi.',modalTitle:'✅ Order Ho Gaya!',namePh:'Apna poora naam likho',contactPh:'03XX XXXXXXX',tiktokPh:'@apni_tiktok_id likho'}
+};
+function setLang(l){currentLang=l;$('langEN').classList.toggle('active',l==='EN');$('langUR').classList.toggle('active',l==='UR');const t=LANG[l];$('subTitle').textContent=t.subTitle;$('tiktokTitle').textContent=t.tiktokTitle;$('tiktokDesc').textContent=t.tiktokDesc;$('priceTitle').textContent=t.priceTitle;$('labelName').textContent=t.labelName;$('labelContact').textContent=t.labelContact;$('labelPlatform').textContent=t.labelPlatform;$('labelService').textContent=t.labelService;$('labelPackage').textContent=t.labelPackage;$('labelTiktok').textContent=t.labelTiktok;$('summaryTitle').textContent=t.summaryTitle;$('summaryPkgLabel').textContent=t.summaryPkgLabel;submitText.textContent=t.submitText;inquiryBtn.textContent=t.inquiryText;$('submitNote').textContent=t.submitNote;$('modalTitle').textContent=t.modalTitle;nameInput.placeholder=t.namePh;contactInput.placeholder=t.contactPh;tiktokInput.placeholder=t.tiktokPh;}
+$('langEN').addEventListener('click',()=>setLang('EN'));$('langUR').addEventListener('click',()=>setLang('UR'));
+function genOrderId(){return '#'+BRAND+'-'+Math.floor(10000+Math.random()*90000)}
+function getOrders(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return[]}}
+function saveOrders(o){localStorage.setItem(STORAGE_KEY,JSON.stringify(o))}
+function updateSummary(){$('sumPlatform').textContent=platformSelect.value;$('sumService').textContent=serviceSelect.value;$('sumPackage').textContent=packageSelect.value.replace(' - ',' — ')}
+[platformSelect,serviceSelect,packageSelect].forEach(e=>e.addEventListener('change',updateSummary));
+function saveForm(){localStorage.setItem(FORM_KEY,JSON.stringify({name:nameInput.value,contact:contactInput.value,platform:platformSelect.value,service:serviceSelect.value,package:packageSelect.value,tiktok:tiktokInput.value}))}
+function loadForm(){try{const d=JSON.parse(localStorage.getItem(FORM_KEY)||'{}');if(d.name)nameInput.value=d.name;if(d.contact)contactInput.value=d.contact;if(d.platform)platformSelect.value=d.platform;if(d.service)serviceSelect.value=d.service;if(d.package)packageSelect.value=d.package;if(d.tiktok)tiktokInput.value=d.tiktok}catch{}updateSummary()}
+[nameInput,contactInput,platformSelect,serviceSelect,packageSelect,tiktokInput].forEach(e=>{e.addEventListener('input',saveForm);e.addEventListener('change',saveForm)});
+function validate(){let ok=true;const n=nameInput.value.trim(),c=contactInput.value.trim().replace(/\s/g,'');if(!n){nameInput.classList.add('error');$('nameError').classList.add('show');ok=false}else{nameInput.classList.remove('error');$('nameError').classList.remove('show')}if(!/^0\d{10}$/.test(c)){contactInput.classList.add('error');$('contactError').classList.add('show');ok=false}else{contactInput.classList.remove('error');$('contactError').classList.remove('show')}return ok}
+function renderCounter(){orderCounter.textContent='🔥 '+(BASE_COUNT+parseInt(localStorage.getItem(COUNTER_KEY)||'0',10)+getOrders().length).toLocaleString()+'+ orders completed'}
+function buildMessage(){const n=nameInput.value.trim()||'N/A',c=contactInput.value.trim()||'N/A',t=tiktokInput.value.trim()||'Not Given';return '🔥 New Order - '+BRAND_NAME+'\n\n👤 Name: '+n+'\n📞 Contact: '+c+'\n🎵 TikTok ID: '+t+' (Followed Our TikTok ✅)\n📱 Platform: '+platformSelect.value+'\n✨ Service: '+serviceSelect.value+'\n📦 Package: '+packageSelect.value+'\n\nPlease confirm final price. Thanks!'}
+function openWhatsApp(m){const u='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(m);window.open(u,'_blank');return u}
+async function copyText(t,btn,orig){try{await navigator.clipboard.writeText(t)}catch{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}if(btn){btn.textContent='✓ Copied';btn.classList.add('copied');setTimeout(()=>{btn.textContent=orig;btn.classList.remove('copied')},1500)}}
+function showModal(o){orderIdDisplay.textContent=o.id;waFallback.classList.add('hidden');lastOrder=o;modal.classList.remove('hidden');void modal.offsetWidth;modal.classList.add('show');document.body.style.overflow='hidden'}
+function hideModal(){modal.classList.remove('show');setTimeout(()=>{modal.classList.add('hidden');document.body.style.overflow=''},200)}
+$('closeModalBtn').addEventListener('click',hideModal);modal.addEventListener('click',e=>{if(e.target===modal)hideModal()});
+copyIdBtn.addEventListener('click',()=>{if(lastOrder)copyText(lastOrder.id,copyIdBtn,'📋 Copy')});
+copyMsgBtn.addEventListener('click',()=>copyText(buildMessage(),copyMsgBtn,'📋 Copy Message'));
+shareBtn.addEventListener('click',async()=>{const t='Order '+(lastOrder?lastOrder.id:'')+' placed at '+BRAND_NAME+'!';if(navigator.share){try{await navigator.share({title:BRAND_NAME,text:t})}catch{}}else{copyText(t+'\n'+location.href,shareBtn,'🔗 Share with Friends')}});
+function renderHistory(){const o=getOrders();historyCount.textContent='('+o.length+')';if(!o.length){historyBox.innerHTML='<p class="text-center text-xs text-gray-500 py-3">No orders yet.</p>';return}historyBox.innerHTML=o.slice().reverse().map(x=>'<div class="order-item flex justify-between gap-2"><div><p class="text-kkgold font-mono text-xs font-bold">'+x.id+'</p><p class="text-gray-300 text-xs">'+x.platform+' · '+x.service+'</p><p class="text-gray-500 text-[11px]">'+x.package+'</p></div><button class="btn-copy" data-id="'+x.id+'">↻ Reorder</button></div>').join('');historyBox.querySelectorAll('button[data-id]').forEach(b=>b.addEventListener('click',()=>{const ord=o.find(z=>z.id===b.dataset.id);if(!ord)return;nameInput.value=ord.name||'';contactInput.value=ord.contact||'';platformSelect.value=ord.platform;serviceSelect.value=ord.service;packageSelect.value=ord.package;updateSummary();saveForm();window.scrollTo({top:0,behavior:'smooth'})}))}
+$('historyToggle').addEventListener('click',()=>{historyBox.classList.toggle('hidden');$('historyChevron').style.transform=historyBox.classList.contains('hidden')?'':'rotate(180deg)'});
+$('priceToggle').addEventListener('click',()=>{$('priceContent').classList.toggle('open');$('priceChevron').style.transform=$('priceContent').classList.contains('open')?'rotate(180deg)':''});
+$('galleryToggle').addEventListener('click',()=>{$('galleryContent').classList.toggle('open');$('galleryChevron').style.transform=$('galleryContent').classList.contains('open')?'rotate(180deg)':''});
+function handleSubmit(){if(!validate())return;submitBtn.disabled=true;submitText.textContent='Opening WhatsApp…';const order={id:genOrderId(),name:nameInput.value.trim(),contact:contactInput.value.trim(),platform:platformSelect.value,service:serviceSelect.value,package:packageSelect.value,tiktok:tiktokInput.value.trim(),timestamp:new Date().toISOString()};const url=openWhatsApp(buildMessage());const orders=getOrders();orders.push(order);saveOrders(orders);localStorage.setItem(COUNTER_KEY,String(parseInt(localStorage.getItem(COUNTER_KEY)||'0',10)+1));renderCounter();retryWaLink.href=url;setTimeout(()=>{showModal(order);renderHistory();submitBtn.disabled=false;submitText.textContent=LANG[currentLang].submitText},600)}
+submitBtn.addEventListener('click',handleSubmit);
+inquiryBtn.addEventListener('click',()=>{const n=nameInput.value.trim(),c=contactInput.value.trim();const m='Salam '+BRAND_NAME+'! 👋\n\nMera naam: '+(n||'(not provided)')+'\nContact: '+(c||'(not provided)')+'\n\nMujhe services ke baare me poochna hai. Please guide karein.';window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(m),'_blank')});
+loadForm();renderCounter();renderHistory();
+})();
+</script>
+</body>
+</html>
