@@ -14,151 +14,139 @@ body{background:linear-gradient(135deg,#0a0a0f,#2a0a2e,#0a2a2e);color:#fff;paddi
 .header{text-align:center;padding:10px 0 20px}
 .header h1{font-size:34px;background:linear-gradient(90deg,#FFD700,#FF2D95,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .header p{color:#ccc;margin-top:5px}
-.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
-.badges span{background:#1a1a22;border:1px solid #FFD700;padding:6px 12px;border-radius:20px;font-size:13px}
-.card{background:#15151f;border:1px solid #333;border-radius:16px;padding:16px;margin:14px 0}
-.card h2{font-size:19px;margin-bottom:10px;color:#FFD700}
-label{font-size:14px;color:#ddd;display:block;margin:10px 0 5px}
-select,input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#0f0f16;color:#fff;font-size:15px;outline:none}
-select:focus,input:focus{border-color:#FF2D95}
-.price-box{background:linear-gradient(90deg,#FFD700,#FF2D95,#00E5FF);color:#000;font-weight:800;text-align:center;padding:12px;border-radius:10px;margin-top:12px}
-.btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer;margin-top:12px}
-.btn-wa{background:linear-gradient(90deg,#FFD700,#FF2D95);color:#fff}
-.btn-inq{background:transparent;border:2px solid #FFD700;color:#FFD700}
-.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.s-item{background:#1c1c28;border:1px solid #FF2D95;padding:12px;border-radius:12px;text-align:center;font-size:13px;cursor:pointer}
-.s-item.active{border-color:#00E5FF;background:#2a1a2e;box-shadow:0 0 12px #FF2D95}
-.lang{text-align:center;margin:10px}
-.lang button{padding:8px 18px;border-radius:20px;border:none;background:#00E5FF;font-weight:700;cursor:pointer}
-.hidden{display:none}
-.uk-box{background:linear-gradient(90deg,#0a1a2e,#1a0a2e);border:1px solid #00E5FF !important}
-.pay-box{background:linear-gradient(90deg,#1a0a0a,#2a1a0a);border:1px solid #FFD700 !important;text-align:center}
-.logo-img{width:150px;height:150px;border-radius:22px;border:2px solid #FFD700;box-shadow:0 0 25px #FF2D95;margin-bottom:10px}
+.lang{text-align:center;padding:10px}
+.lang button{padding:8px 20px;border-radius:50px;border:none;font-weight:bold;cursor:pointer;margin:0 5px}
+.btn-en{background:#FE2C55;color:#fff}
+.btn-ur{background:#FFD700;color:#000}
+.card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{font-size:13px;color:#ccc;line-height:1.5}
+.price{color:#FFD700;font-weight:bold;margin-top:8px;font-size:16px}
+.order-btn{display:block;width:100%;text-align:center;background:#25D366;color:#fff;padding:13px;border-radius:50px;font-weight:bold;text-decoration:none;margin-top:10px;border:none;cursor:pointer;font-size:15px}
+input,select{width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px;background:#fff;color:#000;font-size:14px}
+.qr{text-align:center}
+.qr img{width:200px;border-radius:14px;background:#fff;padding:8px;margin-top:10px}
+.footer{text-align:center;color:#999;font-size:12px;padding:15px}
 </style>
 </head>
 <body>
 
-<!-- LOGO -->
 <div class="header">
-<img src="logo.png" alt="KK OFFICIAL VIP Logo" class="logo-img">
-<h1>👑 KK OFFICIAL VIP</h1>
-<p>Social Media • Development • AI • Ads • Domain - Sab Kuch Ek Jagah</p>
-<div class="badges"><span>⚡ Fast Delivery</span><span>🔒 100% Safe</span><span>💬 24/7 Support</span></div>
-<p>🔥 1,200+ Orders Completed</p>
+<h1>KK OFFICIAL VIP</h1>
+<p data-en="Pakistan's Trusted Digital Services" data-ur="پاکستان کی قابل اعتماد ڈیجیٹل سروسز">Pakistan's Trusted Digital Services</p>
 </div>
 
-<div class="lang"><button onclick="toggleLang()">اردو / Roman</button></div>
-
-<div class="card">
-<h2>✨ Apni Service Select Karo</h2>
-<div class="service-grid">
-<div class="s-item active" onclick="setCat(this,'Social Media')">📱<br>Social Media<br><small>Followers / Likes / Views</small></div>
-<div class="s-item" onclick="setCat(this,'Development')">💻<br>Website / App<br><small>Website, App & Software</small></div>
-<div class="s-item" onclick="setCat(this,'AI')">🤖<br>AI Bot & Tools<br><small>WhatsApp / Telegram Bot</small></div>
-<div class="s-item" onclick="setCat(this,'Ads')">📢<br>Ads Creator<br><small>Google / WhatsApp / FB / YT</small></div>
-<div class="s-item" onclick="setCat(this,'Domain')">🌐<br>Domain Search & Buy<br><small>.com / .pk / .shop</small></div>
-<div class="s-item" onclick="setCat(this,'Monetization')">💰<br>Monetization<br><small>Full Setup + Viral</small></div>
-</div>
-</div>
-
-<div class="card uk-box">
-<h2>🇬🇧 UK Account Service <span style="float:right;background:#00E5FF;color:#000;padding:4px 10px;border-radius:15px;font-size:12px">HOT 🔥</span></h2>
-<p style="font-size:13px;color:#ccc">UK TikTok Account chahiye? Monetization ke liye UK account banwanao - Full setup ke saath!</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-<button onclick="setCat(document.querySelectorAll('.s-item')[5],'Monetization');document.getElementById('service').value='TikTok UK Account - Full Setup';window.scrollTo(0,300)" style="background:#00E5FF;border:none;padding:12px;border-radius:10px;font-weight:800;cursor:pointer">🇬🇧 UK TikTok Account</button>
-<button onclick="setCat(document.querySelectorAll('.s-item')[5],'Monetization');document.getElementById('service').value='TikTok UK Monetization Full Setup';window.scrollTo(0,300)" style="background:transparent;border:2px solid #FFD700;color:#FFD700;padding:12px;border-radius:10px;font-weight:800;cursor:pointer">💰 UK Monetization</button>
-</div>
+<div class="lang">
+<button class="btn-en" onclick="setLang('en')">English</button>
+<button class="btn-ur" onclick="setLang('ur')">اردو</button>
 </div>
 
 <div class="card">
-<h2>📝 Order Form Bharo</h2>
-<label>Service Category</label>
-<select id="category" onchange="updateServices()">
-<option value="Social Media">Social Media Services</option>
-<option value="Development">Website, Application & Software Development</option>
-<option value="AI">AI Bot & AI Tools</option>
-<option value="Ads">Google, WhatsApp, Facebook, YouTube Ads Creator</option>
-<option value="Domain">Domain Search & Buy</option>
-<option value="Monetization">Monetization Setup</option>
+<h3 data-en="Select Your Service" data-ur="اپنی سروس منتخب کریں">Select Your Service</h3>
+<p data-en="Choose service, fill form, order will go on WhatsApp. If no internet, order will be saved and sent when internet comes." data-ur="سروس منتخب کریں، فارم بھریں، آرڈر واٹس ایپ پر چلا جائے گا۔ اگر انٹرنیٹ نہ ہو تو آرڈر سیو ہو جائے گا اور نیٹ آتے ہی چلا جائے گا۔">Choose service, fill form, order will go on WhatsApp. If no internet, order will be saved and sent when internet comes.</p>
+</div>
+
+<div class="card">
+<h3>🔥 TikTok Followers</h3>
+<p data-en="Real & Fast TikTok Followers - VIP Quality" data-ur="اصلی اور تیز ٹک ٹاک فالوورز - وی آئی پی کوالٹی">Real & Fast TikTok Followers - VIP Quality</p>
+<div class="price">1000 Followers - Rs 499</div>
+</div>
+
+<div class="card">
+<h3>❤️ TikTok Likes</h3>
+<p data-en="High Quality Likes - Fast Delivery" data-ur="اعلیٰ کوالٹی لائکس - تیز ڈیلیوری">High Quality Likes - Fast Delivery</p>
+<div class="price">1000 Likes - Rs 299</div>
+</div>
+
+<div class="card">
+<h3>👁️ TikTok Views</h3>
+<p data-en="Viral Views - Boost Your Video" data-ur="وائرل ویوز - اپنی ویڈیو کو بوسٹ کریں">Viral Views - Boost Your Video</p>
+<div class="price">10K Views - Rs 199</div>
+</div>
+
+<div class="card">
+<h3>📸 Instagram Followers / Likes</h3>
+<p data-en="Instagram Growth - Safe & Fast" data-ur="انسٹاگرام گروتھ - محفوظ اور تیز">Instagram Growth - Safe & Fast</p>
+<div class="price">1000 Followers - Rs 599</div>
+</div>
+
+<div class="card">
+<h3>▶️ YouTube Subscribers / Views</h3>
+<p data-en="YouTube Growth - Monetization Support" data-ur="یوٹیوب گروتھ - مونیٹائزیشن سپورٹ">YouTube Growth - Monetization Support</p>
+<div class="price">1000 Subs - Rs 1499</div>
+</div>
+
+<div class="card">
+<h3 data-en="Order Form - Fill Here" data-ur="آرڈر فارم - یہاں بھریں">Order Form - Fill Here</h3>
+<input type="text" id="custName" placeholder="Your Name / آپ کا نام">
+<select id="service">
+<option value="TikTok Followers - 1000 - Rs 499">TikTok Followers - 1000 - Rs 499</option>
+<option value="TikTok Likes - 1000 - Rs 299">TikTok Likes - 1000 - Rs 299</option>
+<option value="TikTok Views - 10K - Rs 199">TikTok Views - 10K - Rs 199</option>
+<option value="Instagram Followers - 1000 - Rs 599">Instagram Followers - 1000 - Rs 599</option>
+<option value="YouTube Subscribers - 1000 - Rs 1499">YouTube Subscribers - 1000 - Rs 1499</option>
 </select>
-<div id="aiBox" class="hidden">
-<label>🤖 AI Bot Kahan Chahiye? Platform Select Karo</label>
-<select id="aiPlatform" onchange="updateAIServices()">
-<option value="WhatsApp">📱 WhatsApp AI Bot</option>
-<option value="Telegram">✈️ Telegram AI Bot</option>
-<option value="Messenger">💬 Messenger / Facebook AI Bot</option>
-<option value="Website">🌐 Website AI Bot / Chatbot</option>
-<option value="AITools">🛠️ AI Tools - Ready Made</option>
-</select>
-<label>AI Bot / AI Tool Select Karo</label>
-<select id="aiService"></select>
-</div>
-<label>Service Select Karo</label>
-<select id="service"></select>
-<label>Quantity / Details Likho</label>
-<input type="text" id="qty" placeholder="Misaal: 1000 Followers / 5 Page Website / .com Domain Name">
-<label>Apna Naam</label>
-<input type="text" id="name" placeholder="Apna Naam">
-<label>WhatsApp Number</label>
-<input type="tel" id="phone" placeholder="03xx-xxxxxxx">
-<label>Extra Details (Optional)</label>
-<textarea id="note" rows="2" placeholder="Link, domain name, ya koi khas baat..."></textarea>
-<div class="price-box">Price WhatsApp Pe Confirm Hogi - Final Price Wahan Batayi Jayegi</div>
-<button class="btn btn-wa" onclick="orderWA()">WhatsApp Pe Order Karo ✅</button>
-<button class="btn btn-inq" onclick="inquiryWA()">Pehle Poocho - Quick Inquiry 💬</button>
-<p style="text-align:center;font-size:12px;color:#aaa;margin-top:10px">Order WhatsApp me khulega - Final price wahan confirm hogi.<br>WhatsApp nahi khul raha? <a href="https://t.me/kkofficial" style="color:#FFD700">Telegram Try Karo</a></p>
+<input type="text" id="custLink" placeholder="TikTok / Profile Link - لنک">
+<button class="order-btn" onclick="sendOrder()" data-en="Order on WhatsApp ✅" data-ur="واٹس ایپ پر آرڈر کریں ✅">Order on WhatsApp ✅</button>
+<p id="pendingMsg" style="display:none;text-align:center;margin-top:10px;color:#FFD700;font-weight:bold;"></p>
 </div>
 
-<!-- PAYMENT QR - ASLI JAZZCASH -->
-<div class="card pay-box">
-<h2>💳 JazzCash Se Payment Karo</h2>
-<p style="font-size:13px;color:#ccc">Number yaad karne ki zaroorat nahi - Bas QR Scan karo!</p>
-<div style="background:#fff;padding:12px;border-radius:14px;display:inline-block;margin:14px 0">
-<img src="jazzcash-qr.png" alt="JazzCash QR - Khurram Azhar" style="width:200px;height:200px;display:block;border-radius:8px">
-</div>
-<p style="font-size:14px;font-weight:800">📱 JazzCash - Khurram Azhar</p>
-<p style="font-size:13px;color:#FFD700;margin-top:6px">1. JazzCash App kholo<br>2. Scan QR dabao<br>3. Payment bhejo</p>
-<div style="background:#FFD700;color:#000;font-weight:800;padding:10px;border-radius:10px;margin-top:12px;font-size:13px">⚠️ Payment kar ke Screenshot WhatsApp pe bhejo - Tab hi Order Confirm hoga!</div>
-<button class="btn btn-wa" onclick="window.open('https://wa.me/923012204848?text='+encodeURIComponent('Assalam-o-Alaikum! Maine JazzCash se Payment kar di hai. Screenshot bhej raha hun. Please Order Confirm kar dein.'),'_blank')">Payment Screenshot Bhejo 📸</button>
+<div class="card qr">
+<h3 data-en="Payment - JazzCash" data-ur="ادائیگی - جاز کیش">Payment - JazzCash</h3>
+<p data-en="Pay on JazzCash QR - Send screenshot on WhatsApp" data-ur="جاز کیش کیو آر پر پے کریں - اسکرین شاٹ واٹس ایپ پر بھیجیں">Pay on JazzCash QR - Send screenshot on WhatsApp</p>
+<img src="/jazzcash-qr.png" alt="JazzCash QR">
 </div>
 
-<div class="card">
-<h2>🎵 TikTok Pe Follow Karo <span style="float:right;background:#FF2D95;padding:4px 10px;border-radius:15px;font-size:12px">FOLLOW = DISCOUNT 🔥</span></h2>
-<p style="font-size:13px;color:#aaa">Follow kar ke screenshot WhatsApp pe bhejo - Order pe extra discount milega! 😁</p>
-<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:#0f0f16;padding:10px;border-radius:10px"><span>🎵 @khurramkhakwani<br><small>Main Account</small></span><a href="https://tiktok.com/@khurramkhakwani" style="color:#fff;border:1px solid #fff;padding:6px 12px;border-radius:20px;text-decoration:none">+ Follow</a></div>
-<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;background:#0f0f16;padding:10px;border-radius:10px"><span>🎵 @naqashbutt288<br><small>2nd Account</small></span><a href="https://tiktok.com/@naqashbutt288" style="color:#fff;border:1px solid #fff;padding:6px 12px;border-radius:20px;text-decoration:none">+ Follow</a></div>
-<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;background:#0f0f16;padding:10px;border-radius:10px"><span>🎵 @tawakkal.tv<br><small>3rd Account</small></span><a href="https://tiktok.com/@tawakkal.tv" style="color:#fff;border:1px solid #fff;padding:6px 12px;border-radius:20px;text-decoration:none">+ Follow</a></div>
-</div>
+<div class="footer">© KK OFFICIAL VIP - All Rights Reserved</div>
 
-<script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
-</script>
+<div id="kkPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+<div style="background:#12002B;color:#fff;padding:25px;border-radius:20px;text-align:center;max-width:320px;border:2px solid #FE2C55;">
+<div style="font-size:40px;">📵</div>
+<h3 data-en="No Internet!" data-ur="انٹرنیٹ نہیں ہے!">No Internet!</h3>
+<p style="font-size:14px;line-height:1.6;margin:10px 0;" data-en="Don't worry! Your order is SAVED. It will go automatically when internet comes." data-ur="گھبرائیں نہیں! آپ کا آرڈر سیو ہو گیا ہے۔ نیٹ آتے ہی خود چلا جائے گا۔">Don't worry! Your order is SAVED. It will go automatically when internet comes.</p>
+<button onclick="closeKKPopup()" style="background:#FE2C55;color:#fff;border:none;padding:12px 25px;border-radius:50px;font-weight:bold;width:100%;">OK - Samajh Gaya</button>
+</div>
+</div>
 
 <script>
 const WA_NUMBER = "923012204848";
-const data={
-"Social Media":["TikTok Followers","TikTok Likes","TikTok Views","Facebook Followers","Facebook Page Likes","Instagram Followers","YouTube Subscribers","YouTube Views"],
-"Development":["Business Website","E-Commerce Website / Daraz Jaisi","Portfolio Website","Mobile Application (Android/iOS)","Custom Software / Dashboard","Landing Page","Website Redesign / Fix"],
-"AI":["AI Bot - WhatsApp / Telegram","AI Tools Website","AI Content / Image Generation","AI Automation","AI Voice Bot","Custom AI Bot"],
-"Ads":["Google Ads Setup","WhatsApp Ads / Broadcast","Facebook Ads","YouTube Ads","TikTok Ads","Complete Ads Campaign Management"],
-"Domain":["Domain Search - .com","Domain Search - .pk","Domain Buy - .com / .net","Domain Buy - .shop / .store","Domain + Hosting Setup","Domain Transfer"],
-"Monetization":["TikTok Monetization Full Setup","Facebook Monetization Setup","YouTube Monetization Setup","TikTok Viral Services","TikTok UK Account - Full Setup","TikTok UK Monetization Full Setup","UK TikTok Account + Monetization Combo"]
-};
-const aiData={
-"WhatsApp":["WhatsApp AI Chatbot - Shop / Business","WhatsApp Auto Reply Bot - 24/7 Reply","WhatsApp Order Bot - Order + Price Auto","WhatsApp AI Assistant - Urdu / Roman Me Baat Kare","WhatsApp Broadcast + AI Bot Combo","WhatsApp Customer Support Bot"],
-"Telegram":["Telegram AI Chatbot - Group / Channel","Telegram Auto Post Bot","Telegram AI Assistant Bot","Telegram Movie / Download Bot","Telegram Earning / Referral Bot","Telegram Shop / Order Bot","Telegram Crypto / Signal Bot"],
-"Messenger":["Messenger AI Chatbot - Page Ke Liye","Messenger Auto Reply + AI","Instagram DM AI Bot"],
-"Website":["Website AI Chatbot - Customer Ko Guide Kare","Website AI Assistant - Sales Badhaye","AI Search Bot - Website Pe","AI Booking / Appointment Bot"],
-"AITools":["ChatGPT Plus / Pro Setup","Google Gemini Pro Setup","Midjourney / Image AI Tool","AI Video Banane Wala Tool - Reels / TikTok","AI Voice / Song Tool","AI Content Writer Tool","AI Photo Editing Tool","AI Tools Website - Sab Tools Ek Jagah","Custom AI Tool Banwana Hai"]
-};
-function updateAIServices(){ let p=document.getElementById('aiPlatform').value; let s=document.getElementById('aiService'); s.innerHTML=""; aiData[p].forEach(v=>{let o=document.createElement('option');o.text=v;s.add(o)}); }
-function updateServices(){ let c=document.getElementById('category').value; let s=document.getElementById('service'); s.innerHTML=""; data[c].forEach(v=>{let o=document.createElement('option');o.text=v;s.add(o)}); document.getElementById('aiBox').classList.toggle('hidden', c!=='AI'); if(c==='AI') updateAIServices(); let q=document.getElementById('qty'); if(c=='Domain') q.placeholder="Misaal: mybrand.com - Konsa domain chahiye?"; else if(c=='Development') q.placeholder="Misaal: 5 Page Business Website / Food App"; else if(c=='AI') q.placeholder="Misaal: WhatsApp AI Bot for Shop / Telegram Movie Bot"; else if(c=='Ads') q.placeholder="Misaal: 10,000 Budget - Facebook Ads"; else q.placeholder="Misaal: 1000 Followers"; }
-function setCat(el,cat){ document.querySelectorAll('.s-item').forEach(e=>e.classList.remove('active')); el.classList.add('active'); document.getElementById('category').value=cat; updateServices(); }
-updateServices();
-function getMsg(type){ let cat=document.getElementById('category').value; let srv=document.getElementById('service').value; let qty=document.getElementById('qty').value; let name=document.getElementById('name').value; let phone=document.getElementById('phone').value; let note=document.getElementById('note').value; if(!qty||!name){alert('Please Quantity aur Naam likho!');return null} let extra=""; if(cat==='AI'){ let p=document.getElementById('aiPlatform').value; let a=document.getElementById('aiService').value; extra=`\n🤖 AI Platform: ${p}\n🛠️ AI Bot / Tool: ${a}\n`; } let msg=`Assalam-o-Alaikum KK OFFICIAL VIP! 👋\n\n🔥 *NEW ORDER* - ${type}\n\n📂 Category: ${cat}${extra}\n✅ Service: ${srv}\n📦 Details: ${qty}\n👤 Naam: ${name}\n📱 WhatsApp: ${phone}\n📝 Note: ${note}\n\nPlease price aur details confirm kar dein. Shukriya!`; return encodeURIComponent(msg); }
-function orderWA(){let m=getMsg('ORDER');if(m) window.open(`https://wa.me/${WA_NUMBER}?text=${m}`,'_blank');}
-function inquiryWA(){let m=getMsg('INQUIRY - Pehle Poocho');if(m) window.open(`https://wa.me/${WA_NUMBER}?text=${m}`,'_blank');}
-function toggleLang(){alert('Urdu / Roman - Aapki website abhi Roman me hai!')}
+function closeKKPopup(){document.getElementById('kkPopup').style.display='none';}
+function showKKPopup(){document.getElementById('kkPopup').style.display='flex';}
+function setLang(l){
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent = (l==='en' ? el.getAttribute('data-en') : el.getAttribute('data-ur'));
+  });
+  localStorage.setItem('kk_lang', l);
+}
+let savedLang = localStorage.getItem('kk_lang') || 'ur';
+setLang(savedLang);
+function sendOrder(){
+  let name = document.getElementById('custName').value.trim();
+  let service = document.getElementById('service').value;
+  let link = document.getElementById('custLink').value.trim();
+  if(!name || !link){ alert('Please fill Name + Link / براہ کرم نام + لنک بھریں'); return; }
+  let msg = "Assalam-o-Alaikum KK OFFICIAL VIP!\n\nName: " + name + "\nService: " + service + "\nLink: " + link + "\n\nPlease Confirm My Order.";
+  if(!navigator.onLine){
+    let arr = JSON.parse(localStorage.getItem('kk_pending') || '[]');
+    arr.push(msg);
+    localStorage.setItem('kk_pending', JSON.stringify(arr));
+    document.getElementById('pendingMsg').style.display='block';
+    document.getElementById('pendingMsg').textContent = '✅ Order Saved - Pending! Net aate hi chala jayega!';
+    showKKPopup();
+    return;
+  }
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+}
+window.addEventListener('online', function(){
+  let arr = JSON.parse(localStorage.getItem('kk_pending') || '[]');
+  if(arr.length > 0){
+    let msg = arr[0];
+    localStorage.setItem('kk_pending', JSON.stringify([]));
+    alert('✅ Net Aa Gaya! Pending Order Bheja Ja Raha Hai!');
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+});
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 </script>
 </body>
 </html>
