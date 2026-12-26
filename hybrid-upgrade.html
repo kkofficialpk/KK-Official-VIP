@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0b0c12">
 <title>KK OFFICIAL VIP — Digital Services</title>
 <style>
-:root{--bg:#0b0c12;--panel:#171923;--accent:#e7bd58;--accent2:#e7bd582;--text:#f7f7fb;--muted:#b9bdca;--line:#343849;--radius:17px}
+:root{--bg:#0b0c12;--panel:#171923;--accent:#e7bd58;--accent2:#e7bd58;--text:#f7f7fb;--muted:#b9bdca;--line:#343849;--radius:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:18px}
 a{color:var(--accent)}.wrap{max-width:760px;margin:auto}.hero{text-align:center;padding:26px 14px 18px}.logo{width:112px;height:112px;object-fit:cover;border-radius:24px;border:2px solid var(--accent);margin-bottom:10px}
 h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:8px 0;background:linear-gradient(90deg,var(--accent),var(--accent2));background-clip:text;color:transparent}
@@ -22,11 +22,22 @@ button{font:inherit}.btn{display:block;width:100%;padding:14px;border:0;border-r
 .social{display:flex;justify-content:space-between;gap:12px;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:8px}
 small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 @media(min-width:620px){body{padding:30px}.hero{padding-top:38px}.card{padding:22px}}
-</style></head>
-<body><main class="wrap">
+select option {
+  background-color: #171923;
+  color: #f7f7fb;
+}
+
+select option:checked {
+  background-color: #e7bd58;
+  color: #101010;
+}
+</style>
+</head>
+<body>
+<main class="wrap">
 <header class="hero">
 <img class="logo" src="logo.png" alt="KK Official VIP logo">
-<h1>KK OFFICIAL VIP</h1>
+  <h1>KK OFFICIAL VIP</h1>
 <p class="sub">Social Media • Development • AI • Ads • Domains • Monetization</p>
 <div class="pills"><span class="pill">Fast response</span><span class="pill">WhatsApp support</span><span class="pill">Price confirmed before order</span></div>
 </header>
