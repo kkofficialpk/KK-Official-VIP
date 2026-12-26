@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c12">
+<title>KK OFFICIAL VIP — Digital Services</title>
+<style>
+:root{--bg:#0b0c12;--panel:#171923;--accent:#e7bd58;--accent2:#e7bd582;--text:#f7f7fb;--muted:#b9bdca;--line:#343849;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:18px}
+a{color:var(--accent)}.wrap{max-width:760px;margin:auto}.hero{text-align:center;padding:26px 14px 18px}.logo{width:112px;height:112px;object-fit:cover;border-radius:24px;border:2px solid var(--accent);margin-bottom:10px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:8px 0;background:linear-gradient(90deg,var(--accent),var(--accent2));background-clip:text;color:transparent}
+.sub,.muted{color:var(--muted)}.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid var(--line);padding:5px 11px;border-radius:30px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 8px 28px #0002}
+h2{font-size:19px;margin:0 0 12px;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 8px;cursor:pointer;text-align:center}.tile.active{border-color:var(--accent);outline:1px solid var(--accent)}
+label{display:block;margin:12px 0 5px;color:var(--muted);font-size:13px}
+select,input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit}
+button{font:inherit}.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;margin-top:11px;font-weight:750;cursor:pointer;background:var(--accent);color:#101010}
+.btn.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.price{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px dashed var(--accent);text-align:center;font-weight:700}
+.hidden{display:none}.pay{text-align:center}.qr{width:200px;height:200px;object-fit:contain;background:#fff;padding:8px;border-radius:12px;display:block;margin:14px auto}
+.social{display:flex;justify-content:space-between;gap:12px;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:8px}
+small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:620px){body{padding:30px}.hero{padding-top:38px}.card{padding:22px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero">
+<img class="logo" src="logo.png" alt="KK Official VIP logo">
+<h1>KK OFFICIAL VIP</h1>
+<p class="sub">Social Media • Development • AI • Ads • Domains • Monetization</p>
+<div class="pills"><span class="pill">Fast response</span><span class="pill">WhatsApp support</span><span class="pill">Price confirmed before order</span></div>
+</header>
+<section class="card"><h2>Choose a service category</h2><div class="grid" id="tiles">
+<button class="tile active" data-cat="Social Media">📱<br><b>Social Media</b><br><small>Followers · Likes · Views</small></button>
+<button class="tile" data-cat="Development">💻<br><b>Website & Apps</b><br><small>Web · App · Software</small></button>
+<button class="tile" data-cat="AI">🤖<br><b>AI Services</b><br><small>Chatbots · AI tools</small></button>
+<button class="tile" data-cat="Ads">📢<br><b>Ads Services</b><br><small>Google · Meta · YouTube</small></button>
+<button class="tile" data-cat="Domain">🌐<br><b>Domains</b><br><small>.com · .pk · Hosting</small></button>
+<button class="tile" data-cat="Monetization">💰<br><b>Monetization</b><br><small>Setup · Account services</small></button>
+</div></section>
+<section class="card"><h2>🇬🇧 UK TikTok services</h2><p class="muted">Ask about UK TikTok account setup or monetization support. Eligibility and platform rules apply.</p>
+<div class="grid"><button class="btn" type="button" id="ukAccount">UK account setup</button><button class="btn secondary" type="button" id="ukMonetize">UK monetization inquiry</button></div></section>
+<section class="card"><h2>📝 Order / inquiry form</h2>
+<label for="category">Service category</label><select id="category">
+<option>Social Media</option><option>Development</option><option>AI</option><option>Ads</option><option>Domain</option><option>Monetization</option></select>
+<div id="aiBox" class="hidden"><label for="aiPlatform">AI platform</label><select id="aiPlatform"><option>WhatsApp</option><option>Telegram</option><option>Messenger</option><option>Website</option><option>AI Tools</option></select>
+<label for="aiService">AI bot / tool</label><select id="aiService"></select></div>
+<label for="service">Select service</label><select id="service"></select>
+<label for="qty">Quantity / project details</label><input id="qty" placeholder="e.g. 1,000 followers / 5-page business website">
+<label for="name">Your name</label><input id="name" autocomplete="name" placeholder="Your name">
+<label for="phone">Your WhatsApp number</label><input id="phone" type="tel" placeholder="03xx-xxxxxxx">
+<label for="note">Additional details (optional)</label><textarea id="note" rows="3" placeholder="Links, requirements or other details"></textarea>
+<div class="price">Price will be confirmed on WhatsApp before you proceed.</div>
+<button class="btn" id="order">Send order on WhatsApp ✓</button><button class="btn secondary" id="inquiry">Ask a question first</button>
+<p class="muted" style="font-size:12px;text-align:center">Submitting opens WhatsApp. No payment is collected by this form.</p></section>
+<section class="card pay"><h2>💳 JazzCash payment</h2><p class="muted">Use the original JazzCash QR below only after confirming your order and amount with KK Official VIP.</p>
+<img class="qr" src="jazzcash-qr.png" alt="Original JazzCash QR — Khurram Azhar">
+<b>JazzCash — Khurram Azhar</b><p class="muted">After payment, send the transaction screenshot on WhatsApp. Order confirmation is subject to verification.</p>
+<button class="btn" id="payment">Send payment screenshot</button></section>
+<section class="card"><h2>Follow on TikTok</h2>
+<div class="social"><span>🎵 @khurramkhakwani<br><small>Main account</small></span><a href="https://tiktok.com/@khurramkhakwani" target="_blank" rel="noopener">Follow</a></div>
+<div class="social"><span>🎵 @naqashbutt288<br><small>Second account</small></span><a href="https://tiktok.com/@naqashbutt288" target="_blank" rel="noopener">Follow</a></div>
+<div class="social"><span>🎵 @tawakkal.tv<br><small>Third account</small></span><a href="https://tiktok.com/@tawakkal.tv" target="_blank" rel="noopener">Follow</a></div>
+</section><footer>KK OFFICIAL VIP · Digital services · Confirm service availability and price on WhatsApp.</footer>
+</main>
+<script>
+const WA="923012204848";
+const services={
+"Social Media":["TikTok Followers","TikTok Likes","TikTok Views","Facebook Followers","Facebook Page Likes","Instagram Followers","YouTube Subscribers","YouTube Views"],
+"Development":["Business Website","E-Commerce Website","Portfolio Website","Mobile Application (Android/iOS)","Custom Software / Dashboard","Landing Page","Website Redesign / Fix"],
+"AI":["AI Bot - WhatsApp / Telegram","AI Tools Website","AI Content / Image Generation","AI Automation","AI Voice Bot","Custom AI Bot"],
+"Ads":["Google Ads Setup","WhatsApp Ads / Broadcast","Facebook Ads","YouTube Ads","TikTok Ads","Ads Campaign Management"],
+"Domain":["Domain Search - .com","Domain Search - .pk","Domain Buy - .com / .net","Domain Buy - .shop / .store","Domain + Hosting Setup","Domain Transfer"],
+"Monetization":["TikTok Monetization Setup","Facebook Monetization Setup","YouTube Monetization Setup","TikTok Account Services","TikTok UK Account - Full Setup","TikTok UK Monetization Inquiry"]
+};
+const ai={
+"WhatsApp":["WhatsApp AI Chatbot - Shop / Business","WhatsApp Auto Reply Bot","WhatsApp Order Bot","WhatsApp Urdu / Roman AI Assistant","WhatsApp Customer Support Bot"],
+"Telegram":["Telegram AI Chatbot","Telegram Auto Post Bot","Telegram AI Assistant Bot","Telegram Shop / Order Bot"],
+"Messenger":["Messenger AI Chatbot","Messenger Auto Reply + AI","Instagram DM AI Bot"],
+"Website":["Website AI Chatbot","Website AI Assistant","AI Search Bot","AI Booking / Appointment Bot"],
+"AI Tools":["ChatGPT / Gemini setup inquiry","Image generation tools","AI video tools","AI voice tools","AI content writer tools","Custom AI tool"]
+};
+const $=id=>document.getElementById(id);
+function fill(select,items){select.innerHTML="";items.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;select.appendChild(o);});}
+function update(){const c=$("category").value;fill($("service"),services[c]);$("aiBox").classList.toggle("hidden",c!=="AI");if(c==="AI")updateAI();}
+function updateAI(){fill($("aiService"),ai[$("aiPlatform").value]);}
+$("category").addEventListener("change",update);$("aiPlatform").addEventListener("change",updateAI);
+document.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tile").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("category").value=b.dataset.cat;update();}));
+function choose(s){$("category").value="Monetization";update();$("service").value=s;document.querySelectorAll(".tile").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Monetization"));window.scrollTo({top:$("category").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"});}
+$("ukAccount").onclick=()=>choose("TikTok UK Account - Full Setup");$("ukMonetize").onclick=()=>choose("TikTok UK Monetization Inquiry");
+function makeMessage(kind){const cat=$("category").value,svc=$("service").value,qty=$("qty").value.trim(),name=$("name").value.trim();if(!qty||!name){alert("Please enter your name and project details.");return null;}
+let extra=cat==="AI"?"\nAI platform: "+$("aiPlatform").value+"\nAI service: "+$("aiService").value:"";
+return encodeURIComponent("Assalam-o-Alaikum KK OFFICIAL VIP!\n\n"+kind+"\nCategory: "+cat+extra+"\nService: "+svc+"\nDetails: "+qty+"\nName: "+name+"\nWhatsApp: "+$("phone").value.trim()+"\nNote: "+$("note").value.trim()+"\n\nPlease confirm availability, price and next steps. Thank you!");}
+$("order").onclick=()=>{const m=makeMessage("NEW ORDER");if(m)window.open("https://wa.me/"+WA+"?text="+m,"_blank","noopener");};
+$("inquiry").onclick=()=>{const m=makeMessage("SERVICE INQUIRY");if(m)window.open("https://wa.me/"+WA+"?text="+m,"_blank","noopener");};
+$("payment").onclick=()=>window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Assalam-o-Alaikum! I have made a JazzCash payment. I am sending the transaction screenshot for verification."),"_blank","noopener");
+update();
+</script></body></html>
