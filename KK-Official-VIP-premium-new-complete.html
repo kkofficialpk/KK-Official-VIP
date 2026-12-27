@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c12">
+<meta name="description" content="KK OFFICIAL VIP — Social Media, Development, AI, Ads, Domains and Monetization services.">
+<title>KK OFFICIAL VIP — Digital Services</title>
+<style>
+:root{--bg:#0b0c12;--panel:#171923;--accent:#e7bd58;--accent2:#e7bd58;--text:#f7f7fb;--muted:#b9bdca;--line:#343849;--radius:17px}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px}
+a{color:var(--accent)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:760px;margin:auto}
+.hero{text-align:center;padding:26px 14px 18px}
+.logo{width:112px;height:112px;object-fit:cover;border-radius:24px;border:2px solid var(--accent);margin-bottom:10px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:8px 0;background:linear-gradient(90deg,var(--accent),var(--accent2));background-clip:text;color:transparent}
+.sub,.muted{color:var(--muted)}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--line);padding:5px 11px;border-radius:30px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 8px 28px #0002}
+h2{font-size:19px;margin:0 0 12px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 8px;text-align:center}
+.tile.active{border-color:var(--accent);outline:1px solid var(--accent)}
+label{display:block;margin:12px 0 5px;color:var(--muted);font-size:13px}
+select,input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit}
+.language-selector{max-width:300px;margin:10px auto 20px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.language-selector label{margin:0 0 8px;color:var(--accent);font-weight:600}
+.language-selector select{width:100%}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;margin-top:11px;font-weight:750;background:var(--accent);color:#101010}
+.btn.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.price{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px dashed var(--accent);text-align:center;font-weight:700}
+.hidden{display:none!important}
+.pay{text-align:center}
+.qr{width:200px;height:200px;object-fit:contain;background:#fff;padding:8px;border-radius:12px;display:block;margin:14px auto}
+.social{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:8px}
+small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .hero,[dir="rtl"] .pay,[dir="rtl"] footer{text-align:center}
+[dir="rtl"] .social{flex-direction:row-reverse}
+[dir="rtl"] select,[dir="rtl"] input,[dir="rtl"] textarea{ text-align:right }
+[dir="rtl"] .tile{text-align:center}
+@media(max-width:420px){body{padding:12px}.card{padding:15px}.grid{gap:8px}.tile{padding:12px 6px}}
+@media(min-width:620px){body{padding:30px}.hero{padding-top:38px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<img class="logo" src="logo.png" alt="KK Official VIP logo">
+<h1>KK OFFICIAL VIP</h1>
+<p class="sub" data-i18n="tagline">Social Media • Development • AI • Ads • Domains • Monetization</p>
+<div class="pills">
+<span class="pill" data-i18n="pillFast">Fast response</span>
+<span class="pill" data-i18n="pillSupport">WhatsApp support</span>
+<span class="pill" data-i18n="pillPrice">Price confirmed before order</span>
+</div>
+</header>
+
+<div class="language-selector">
+<label for="language" data-i18n="languageLabel">🌐 Select Language</label>
+<select id="language" aria-label="Select language">
+<option value="en">🇬🇧 English</option>
+<option value="ur">🇵🇰 اردو</option>
+<option value="ar">🇸🇦 العربية</option>
+</select>
+</div>
+
+<section class="card">
+<h2 data-i18n="chooseCategory">Choose a service category</h2>
+<div class="grid" id="tiles">
+<button type="button" class="tile active" data-cat="Social Media"><span>📱</span><br><b data-i18n="catSocial">Social Media</b><br><small data-i18n="catSocialSub">Followers · Likes · Views</small></button>
+<button type="button" class="tile" data-cat="Development"><span>💻</span><br><b data-i18n="catDev">Website & Apps</b><br><small data-i18n="catDevSub">Web · App · Software</small></button>
+<button type="button" class="tile" data-cat="AI"><span>🤖</span><br><b data-i18n="catAI">AI Services</b><br><small data-i18n="catAISub">Chatbots · AI tools</small></button>
+<button type="button" class="tile" data-cat="Ads"><span>📢</span><br><b data-i18n="catAds">Ads Services</b><br><small data-i18n="catAdsSub">Google · Meta · YouTube</small></button>
+<button type="button" class="tile" data-cat="Domain"><span>🌐</span><br><b data-i18n="catDomain">Domains</b><br><small data-i18n="catDomainSub">.com · .pk · Hosting</small></button>
+<button type="button" class="tile" data-cat="Monetization"><span>💰</span><br><b data-i18n="catMon">Monetization</b><br><small data-i18n="catMonSub">Setup · Account services</small></button>
+</div>
+</section>
+
+<section class="card">
+<h2 data-i18n="ukTitle">🇬🇧 UK TikTok services</h2>
+<p class="muted" data-i18n="ukDesc">Ask about UK TikTok account setup or monetization support. Eligibility and platform rules apply.</p>
+<div class="grid">
+<button class="btn" type="button" id="ukAccount" data-i18n="ukAccount">UK account setup</button>
+<button class="btn secondary" type="button" id="ukMonetize" data-i18n="ukMonetize">UK monetization inquiry</button>
+</div>
+</section>
+
+<section class="card">
+<h2 data-i18n="formTitle">📝 Order / inquiry form</h2>
+<label for="category" data-i18n="categoryLabel">Service category</label>
+<select id="category">
+<option value="Social Media">Social Media</option><option value="Development">Development</option><option value="AI">AI</option><option value="Ads">Ads</option><option value="Domain">Domain</option><option value="Monetization">Monetization</option>
+</select>
+<div id="aiBox" class="hidden">
+<label for="aiPlatform" data-i18n="aiPlatformLabel">AI platform</label>
+<select id="aiPlatform">
+<option value="WhatsApp">WhatsApp</option><option value="Telegram">Telegram</option><option value="Messenger">Messenger</option><option value="Website">Website</option><option value="AI Tools">AI Tools</option>
+</select>
+<label for="aiService" data-i18n="aiServiceLabel">AI bot / tool</label>
+<select id="aiService"></select>
+</div>
+<label for="service" data-i18n="serviceLabel">Select service</label>
+<select id="service"></select>
+<label for="qty" data-i18n="detailsLabel">Quantity / project details</label>
+<input id="qty" placeholder="e.g. 1,000 followers / 5-page business website" data-i18n-placeholder="detailsPlaceholder">
+<label for="name" data-i18n="nameLabel">Your name</label>
+<input id="name" autocomplete="name" placeholder="Your name" data-i18n-placeholder="namePlaceholder">
+<label for="phone" data-i18n="phoneLabel">Your WhatsApp number</label>
+<input id="phone" type="tel" placeholder="03xx-xxxxxxx" data-i18n-placeholder="phonePlaceholder">
+<label for="note" data-i18n="noteLabel">Additional details (optional)</label>
+<textarea id="note" rows="3" placeholder="Links, requirements or other details" data-i18n-placeholder="notePlaceholder"></textarea>
+<div class="price" data-i18n="priceNotice">Price will be confirmed on WhatsApp before you proceed.</div>
+<button class="btn" id="order" type="button" data-i18n="orderButton">Send order on WhatsApp ✓</button>
+<button class="btn secondary" id="inquiry" type="button" data-i18n="inquiryButton">Ask a question first</button>
+<p class="muted" style="font-size:12px;text-align:center" data-i18n="formNote">Submitting opens WhatsApp. No payment is collected by this form.</p>
+</section>
+
+<section class="card pay">
+<h2 data-i18n="paymentTitle">💳 JazzCash payment</h2>
+<p class="muted" data-i18n="paymentDesc">Use the original JazzCash QR below only after confirming your order and amount with KK Official VIP.</p>
+<img class="qr" src="jazzcash-qr.png" alt="Original JazzCash QR — Khurram Azhar">
+<b>JazzCash — Khurram Azhar</b>
+<p class="muted" data-i18n="paymentAfter">After payment, send the transaction screenshot on WhatsApp. Order confirmation is subject to verification.</p>
+<button class="btn" id="payment" type="button" data-i18n="paymentButton">Send payment screenshot</button>
+</section>
+
+<section class="card">
+<h2 data-i18n="followTitle">Follow on TikTok</h2>
+<div class="social"><span>🎵 @khurramkhakwani<br><small data-i18n="mainAccount">Main account</small></span><a href="https://tiktok.com/@khurramkhakwani" target="_blank" rel="noopener" data-i18n="follow">Follow</a></div>
+<div class="social"><span>🎵 @naqashbutt288<br><small data-i18n="secondAccount">Second account</small></span><a href="https://tiktok.com/@naqashbutt288" target="_blank" rel="noopener" data-i18n="follow">Follow</a></div>
+<div class="social"><span>🎵 @tawakkal.tv<br><small data-i18n="thirdAccount">Third account</small></span><a href="https://tiktok.com/@tawakkal.tv" target="_blank" rel="noopener" data-i18n="follow">Follow</a></div>
+</section>
+<footer data-i18n="footer">KK OFFICIAL VIP · Digital services · Confirm service availability and price on WhatsApp.</footer>
+</main>
+
+<script>
+"use strict";
+const WA="923012204848";
+const services={
+"Social Media":["TikTok Followers","TikTok Likes","TikTok Views","Facebook Followers","Facebook Page Likes","Instagram Followers","YouTube Subscribers","YouTube Views"],
+"Development":["Business Website","E-Commerce Website","Portfolio Website","Mobile Application (Android/iOS)","Custom Software / Dashboard","Landing Page","Website Redesign / Fix"],
+"AI":["AI Bot - WhatsApp / Telegram","AI Tools Website","AI Content / Image Generation","AI Automation","AI Voice Bot","Custom AI Bot"],
+"Ads":["Google Ads Setup","WhatsApp Ads / Broadcast","Facebook Ads","YouTube Ads","TikTok Ads","Ads Campaign Management"],
+"Domain":["Domain Search - .com","Domain Search - .pk","Domain Buy - .com / .net","Domain Buy - .shop / .store","Domain + Hosting Setup","Domain Transfer"],
+"Monetization":["TikTok Monetization Setup","Facebook Monetization Setup","YouTube Monetization Setup","TikTok Account Services","TikTok UK Account - Full Setup","TikTok UK Monetization Inquiry"]
+};
+const ai={
+"WhatsApp":["WhatsApp AI Chatbot - Shop / Business","WhatsApp Auto Reply Bot","WhatsApp Order Bot","WhatsApp Urdu / Roman AI Assistant","WhatsApp Customer Support Bot"],
+"Telegram":["Telegram AI Chatbot","Telegram Auto Post Bot","Telegram AI Assistant Bot","Telegram Shop / Order Bot"],
+"Messenger":["Messenger AI Chatbot","Messenger Auto Reply + AI","Instagram DM AI Bot"],
+"Website":["Website AI Chatbot","Website AI Assistant","AI Search Bot","AI Booking / Appointment Bot"],
+"AI Tools":["ChatGPT / Gemini setup inquiry","Image generation tools","AI video tools","AI voice tools","AI content writer tools","Custom AI tool"]
+};
+const translations={
+en:{
+tagline:"Social Media • Development • AI • Ads • Domains • Monetization",pillFast:"Fast response",pillSupport:"WhatsApp support",pillPrice:"Price confirmed before order",
+languageLabel:"🌐 Select Language",chooseCategory:"Choose a service category",
+catSocial:"Social Media",catSocialSub:"Followers · Likes · Views",catDev:"Website & Apps",catDevSub:"Web · App · Software",catAI:"AI Services",catAISub:"Chatbots · AI tools",catAds:"Ads Services",catAdsSub:"Google · Meta · YouTube",catDomain:"Domains",catDomainSub:".com · .pk · Hosting",catMon:"Monetization",catMonSub:"Setup · Account services",
+ukTitle:"🇬🇧 UK TikTok services",ukDesc:"Ask about UK TikTok account setup or monetization support. Eligibility and platform rules apply.",ukAccount:"UK account setup",ukMonetize:"UK monetization inquiry",
+formTitle:"📝 Order / inquiry form",categoryLabel:"Service category",aiPlatformLabel:"AI platform",aiServiceLabel:"AI bot / tool",serviceLabel:"Select service",detailsLabel:"Quantity / project details",detailsPlaceholder:"e.g. 1,000 followers / 5-page business website",nameLabel:"Your name",namePlaceholder:"Your name",phoneLabel:"Your WhatsApp number",phonePlaceholder:"03xx-xxxxxxx",noteLabel:"Additional details (optional)",notePlaceholder:"Links, requirements or other details",priceNotice:"Price will be confirmed on WhatsApp before you proceed.",orderButton:"Send order on WhatsApp ✓",inquiryButton:"Ask a question first",formNote:"Submitting opens WhatsApp. No payment is collected by this form.",
+paymentTitle:"💳 JazzCash payment",paymentDesc:"Use the original JazzCash QR below only after confirming your order and amount with KK Official VIP.",paymentAfter:"After payment, send the transaction screenshot on WhatsApp. Order confirmation is subject to verification.",paymentButton:"Send payment screenshot",
+followTitle:"Follow on TikTok",mainAccount:"Main account",secondAccount:"Second account",thirdAccount:"Third account",follow:"Follow",footer:"KK OFFICIAL VIP · Digital services · Confirm service availability and price on WhatsApp.",
+newOrder:"NEW ORDER",inquiry:"SERVICE INQUIRY",category:"Category",platform:"AI platform",aiService:"AI service",service:"Service",details:"Details",name:"Name",whatsapp:"WhatsApp",note:"Note",confirm:"Please confirm availability, price and next steps. Thank you!",validation:"Please enter your name and project details.",paymentMessage:"Assalam-o-Alaikum! I have made a JazzCash payment. I am sending the transaction screenshot for verification."
+},
+ur:{
+tagline:"سوشل میڈیا • ویب ڈویلپمنٹ • اے آئی • اشتہارات • ڈومینز • مونیٹائزیشن",pillFast:"فوری جواب",pillSupport:"واٹس ایپ سپورٹ",pillPrice:"آرڈر سے پہلے قیمت کی تصدیق",
+languageLabel:"🌐 زبان منتخب کریں",chooseCategory:"سروس کیٹیگری منتخب کریں",
+catSocial:"سوشل میڈیا",catSocialSub:"فالوورز · لائکس · ویوز",catDev:"ویب سائٹس اور ایپس",catDevSub:"ویب · ایپ · سافٹ ویئر",catAI:"اے آئی سروسز",catAISub:"چیٹ بوٹس · اے آئی ٹولز",catAds:"اشتہارات کی سروسز",catAdsSub:"گوگل · میٹا · یوٹیوب",catDomain:"ڈومینز",catDomainSub:".com · .pk · ہوسٹنگ",catMon:"مونیٹائزیشن",catMonSub:"سیٹ اپ · اکاؤنٹ سروسز",
+ukTitle:"🇬🇧 یو کے ٹک ٹاک سروسز",ukDesc:"یو کے ٹک ٹاک اکاؤنٹ سیٹ اپ یا مونیٹائزیشن سپورٹ کے لیے رابطہ کریں۔ اہلیت اور پلیٹ فارم کے اصول لاگو ہوں گے۔",ukAccount:"یو کے اکاؤنٹ سیٹ اپ",ukMonetize:"یو کے مونیٹائزیشن کے بارے میں پوچھیں",
+formTitle:"📝 آرڈر / معلومات کا فارم",categoryLabel:"سروس کیٹیگری",aiPlatformLabel:"اے آئی پلیٹ فارم",aiServiceLabel:"اے آئی بوٹ / ٹول",serviceLabel:"سروس منتخب کریں",detailsLabel:"تعداد / پروجیکٹ کی تفصیلات",detailsPlaceholder:"مثلاً 1,000 فالوورز / پانچ صفحات کی بزنس ویب سائٹ",nameLabel:"آپ کا نام",namePlaceholder:"اپنا نام لکھیں",phoneLabel:"آپ کا واٹس ایپ نمبر",phonePlaceholder:"03xx-xxxxxxx",noteLabel:"اضافی تفصیلات (اختیاری)",notePlaceholder:"لنکس، ضروریات یا دیگر تفصیلات",priceNotice:"آگے بڑھنے سے پہلے واٹس ایپ پر قیمت کی تصدیق کی جائے گی۔",orderButton:"واٹس ایپ پر آرڈر بھیجیں ✓",inquiryButton:"پہلے سوال پوچھیں",formNote:"جمع کرانے پر واٹس ایپ کھلے گا۔ اس فارم سے ادائیگی وصول نہیں کی جاتی۔",
+paymentTitle:"💳 جاز کیش ادائیگی",paymentDesc:"اصل جاز کیش کیو آر صرف KK Official VIP سے آرڈر اور رقم کی تصدیق کے بعد استعمال کریں۔",paymentAfter:"ادائیگی کے بعد ٹرانزیکشن کا اسکرین شاٹ واٹس ایپ پر بھیجیں۔ آرڈر کی تصدیق جانچ کے بعد ہوگی۔",paymentButton:"ادائیگی کا اسکرین شاٹ بھیجیں",
+followTitle:"ٹک ٹاک پر فالو کریں",mainAccount:"مین اکاؤنٹ",secondAccount:"دوسرا اکاؤنٹ",thirdAccount:"تیسرا اکاؤنٹ",follow:"فالو کریں",footer:"KK OFFICIAL VIP · ڈیجیٹل سروسز · سروس کی دستیابی اور قیمت کی تصدیق واٹس ایپ پر کریں۔",
+newOrder:"نیا آرڈر",inquiry:"سروس کے بارے میں معلومات",category:"کیٹیگری",platform:"اے آئی پلیٹ فارم",aiService:"اے آئی سروس",service:"سروس",details:"تفصیلات",name:"نام",whatsapp:"واٹس ایپ",note:"نوٹ",confirm:"براہِ کرم دستیابی، قیمت اور اگلے مراحل کی تصدیق کریں۔ شکریہ!",validation:"براہِ کرم اپنا نام اور پروجیکٹ کی تفصیلات درج کریں۔",paymentMessage:"السلام علیکم! میں نے جاز کیش کے ذریعے ادائیگی کر دی ہے۔ تصدیق کے لیے ٹرانزیکشن کا اسکرین شاٹ بھیج رہا/رہی ہوں۔"
+},
+ar:{
+tagline:"وسائل التواصل • التطوير • الذكاء الاصطناعي • الإعلانات • النطاقات • تحقيق الدخل",pillFast:"استجابة سريعة",pillSupport:"دعم واتساب",pillPrice:"تأكيد السعر قبل الطلب",
+languageLabel:"🌐 اختر اللغة",chooseCategory:"اختر فئة الخدمة",
+catSocial:"وسائل التواصل",catSocialSub:"متابعون · إعجابات · مشاهدات",catDev:"المواقع والتطبيقات",catDevSub:"ويب · تطبيق · برامج",catAI:"خدمات الذكاء الاصطناعي",catAISub:"روبوتات المحادثة · أدوات AI",catAds:"خدمات الإعلانات",catAdsSub:"Google · Meta · YouTube",catDomain:"النطاقات",catDomainSub:".com · .pk · الاستضافة",catMon:"تحقيق الدخل",catMonSub:"الإعداد · خدمات الحسابات",
+ukTitle:"🇬🇧 خدمات TikTok البريطانية",ukDesc:"استفسر عن إعداد حساب TikTok بريطاني أو دعم تحقيق الدخل. تنطبق شروط الأهلية وقواعد المنصة.",ukAccount:"إعداد حساب بريطاني",ukMonetize:"استفسار تحقيق الدخل البريطاني",
+formTitle:"📝 نموذج الطلب / الاستفسار",categoryLabel:"فئة الخدمة",aiPlatformLabel:"منصة الذكاء الاصطناعي",aiServiceLabel:"روبوت / أداة AI",serviceLabel:"اختر الخدمة",detailsLabel:"الكمية / تفاصيل المشروع",detailsPlaceholder:"مثال: 1,000 متابع / موقع أعمال من 5 صفحات",nameLabel:"اسمك",namePlaceholder:"أدخل اسمك",phoneLabel:"رقم واتساب الخاص بك",phonePlaceholder:"03xx-xxxxxxx",noteLabel:"تفاصيل إضافية (اختياري)",notePlaceholder:"الروابط أو المتطلبات أو تفاصيل أخرى",priceNotice:"سيتم تأكيد السعر عبر واتساب قبل المتابعة.",orderButton:"إرسال الطلب عبر واتساب ✓",inquiryButton:"اطرح سؤالاً أولاً",formNote:"سيؤدي الإرسال إلى فتح واتساب. لا يتم تحصيل أي دفعة عبر هذا النموذج.",
+paymentTitle:"💳 الدفع عبر JazzCash",paymentDesc:"استخدم رمز JazzCash الأصلي أدناه فقط بعد تأكيد الطلب والمبلغ مع KK Official VIP.",paymentAfter:"بعد الدفع، أرسل لقطة شاشة للمعاملة عبر واتساب. تأكيد الطلب يخضع للتحقق.",paymentButton:"إرسال لقطة شاشة الدفع",
+followTitle:"تابعنا على TikTok",mainAccount:"الحساب الرئيسي",secondAccount:"الحساب الثاني",thirdAccount:"الحساب الثالث",follow:"متابعة",footer:"KK OFFICIAL VIP · خدمات رقمية · أكّد توفر الخدمة والسعر عبر واتساب.",
+newOrder:"طلب جديد",inquiry:"استفسار عن الخدمة",category:"الفئة",platform:"منصة الذكاء الاصطناعي",aiService:"خدمة AI",service:"الخدمة",details:"التفاصيل",name:"الاسم",whatsapp:"واتساب",note:"ملاحظة",confirm:"يرجى تأكيد التوفر والسعر والخطوات التالية. شكراً لك!",validation:"يرجى إدخال اسمك وتفاصيل المشروع.",paymentMessage:"السلام عليكم! لقد أجريت دفعة عبر JazzCash. أرسل لقطة شاشة المعاملة للتحقق منها."
+}
+};
+const optionLabels={
+ur:{
+"TikTok Followers":"ٹک ٹاک فالوورز","TikTok Likes":"ٹک ٹاک لائکس","TikTok Views":"ٹک ٹاک ویوز","Facebook Followers":"فیس بک فالوورز","Facebook Page Likes":"فیس بک پیج لائکس","Instagram Followers":"انسٹاگرام فالوورز","YouTube Subscribers":"یوٹیوب سبسکرائبرز","YouTube Views":"یوٹیوب ویوز",
+"Business Website":"بزنس ویب سائٹ","E-Commerce Website":"ای کامرس ویب سائٹ","Portfolio Website":"پورٹ فولیو ویب سائٹ","Mobile Application (Android/iOS)":"موبائل ایپلیکیشن (اینڈرائیڈ / آئی او ایس)","Custom Software / Dashboard":"کسٹم سافٹ ویئر / ڈیش بورڈ","Landing Page":"لینڈنگ پیج","Website Redesign / Fix":"ویب سائٹ ری ڈیزائن / درستگی",
+"AI Bot - WhatsApp / Telegram":"اے آئی بوٹ - واٹس ایپ / ٹیلیگرام","AI Tools Website":"اے آئی ٹولز ویب سائٹ","AI Content / Image Generation":"اے آئی مواد / تصویر بنانا","AI Automation":"اے آئی آٹومیشن","AI Voice Bot":"اے آئی وائس بوٹ","Custom AI Bot":"کسٹم اے آئی بوٹ",
+"Google Ads Setup":"گوگل اشتہارات سیٹ اپ","WhatsApp Ads / Broadcast":"واٹس ایپ اشتہارات / براڈکاسٹ","Facebook Ads":"فیس بک اشتہارات","YouTube Ads":"یوٹیوب اشتہارات","TikTok Ads":"ٹک ٹاک اشتہارات","Ads Campaign Management":"اشتہاری مہم کا انتظام",
+"Domain Search - .com":"ڈومین تلاش - .com","Domain Search - .pk":"ڈومین تلاش - .pk","Domain Buy - .com / .net":"ڈومین خریدیں - .com / .net","Domain Buy - .shop / .store":"ڈومین خریدیں - .shop / .store","Domain + Hosting Setup":"ڈومین + ہوسٹنگ سیٹ اپ","Domain Transfer":"ڈومین منتقل کریں",
+"TikTok Monetization Setup":"ٹک ٹاک مونیٹائزیشن سیٹ اپ","Facebook Monetization Setup":"فیس بک مونیٹائزیشن سیٹ اپ","YouTube Monetization Setup":"یوٹیوب مونیٹائزیشن سیٹ اپ","TikTok Account Services":"ٹک ٹاک اکاؤنٹ سروسز","TikTok UK Account - Full Setup":"ٹک ٹاک یو کے اکاؤنٹ - مکمل سیٹ اپ","TikTok UK Monetization Inquiry":"ٹک ٹاک یو کے مونیٹائزیشن کے بارے میں معلومات",
+"WhatsApp AI Chatbot - Shop / Business":"واٹس ایپ اے آئی چیٹ بوٹ - دکان / کاروبار","WhatsApp Auto Reply Bot":"واٹس ایپ آٹو ریپلائی بوٹ","WhatsApp Order Bot":"واٹس ایپ آرڈر بوٹ","WhatsApp Urdu / Roman AI Assistant":"واٹس ایپ اردو / رومن اے آئی اسسٹنٹ","WhatsApp Customer Support Bot":"واٹس ایپ کسٹمر سپورٹ بوٹ",
+"Telegram AI Chatbot":"ٹیلیگرام اے آئی چیٹ بوٹ","Telegram Auto Post Bot":"ٹیلیگرام آٹو پوسٹ بوٹ","Telegram AI Assistant Bot":"ٹیلیگرام اے آئی اسسٹنٹ بوٹ","Telegram Shop / Order Bot":"ٹیلیگرام شاپ / آرڈر بوٹ",
+"Messenger AI Chatbot":"میسنجر اے آئی چیٹ بوٹ","Messenger Auto Reply + AI":"میسنجر آٹو ریپلائی + اے آئی","Instagram DM AI Bot":"انسٹاگرام ڈی ایم اے آئی بوٹ",
+"Website AI Chatbot":"ویب سائٹ اے آئی چیٹ بوٹ","Website AI Assistant":"ویب سائٹ اے آئی اسسٹنٹ","AI Search Bot":"اے آئی سرچ بوٹ","AI Booking / Appointment Bot":"اے آئی بکنگ / اپائنٹمنٹ بوٹ",
+"ChatGPT / Gemini setup inquiry":"چیٹ جی پی ٹی / جیمنی سیٹ اپ کے بارے میں معلومات","Image generation tools":"تصویر بنانے کے ٹولز","AI video tools":"اے آئی ویڈیو ٹولز","AI voice tools":"اے آئی وائس ٹولز","AI content writer tools":"اے آئی مواد لکھنے کے ٹولز","Custom AI tool":"کسٹم اے آئی ٹول"
+},
+ar:{
+"TikTok Followers":"متابعو TikTok","TikTok Likes":"إعجابات TikTok","TikTok Views":"مشاهدات TikTok","Facebook Followers":"متابعو Facebook","Facebook Page Likes":"إعجابات صفحة Facebook","Instagram Followers":"متابعو Instagram","YouTube Subscribers":"مشتركو YouTube","YouTube Views":"مشاهدات YouTube",
+"Business Website":"موقع أعمال","E-Commerce Website":"موقع تجارة إلكترونية","Portfolio Website":"موقع معرض أعمال","Mobile Application (Android/iOS)":"تطبيق جوال (Android / iOS)","Custom Software / Dashboard":"برنامج مخصص / لوحة تحكم","Landing Page":"صفحة هبوط","Website Redesign / Fix":"إعادة تصميم / إصلاح موقع",
+"AI Bot - WhatsApp / Telegram":"روبوت AI - WhatsApp / Telegram","AI Tools Website":"موقع أدوات الذكاء الاصطناعي","AI Content / Image Generation":"إنشاء محتوى / صور بالذكاء الاصطناعي","AI Automation":"أتمتة الذكاء الاصطناعي","AI Voice Bot":"روبوت صوتي ذكي","Custom AI Bot":"روبوت AI مخصص",
+"Google Ads Setup":"إعداد إعلانات Google","WhatsApp Ads / Broadcast":"إعلانات / بث WhatsApp","Facebook Ads":"إعلانات Facebook","YouTube Ads":"إعلانات YouTube","TikTok Ads":"إعلانات TikTok","Ads Campaign Management":"إدارة الحملات الإعلانية",
+"Domain Search - .com":"البحث عن نطاق - .com","Domain Search - .pk":"البحث عن نطاق - .pk","Domain Buy - .com / .net":"شراء نطاق - .com / .net","Domain Buy - .shop / .store":"شراء نطاق - .shop / .store","Domain + Hosting Setup":"إعداد النطاق والاستضافة","Domain Transfer":"نقل النطاق",
+"TikTok Monetization Setup":"إعداد تحقيق الدخل في TikTok","Facebook Monetization Setup":"إعداد تحقيق الدخل في Facebook","YouTube Monetization Setup":"إعداد تحقيق الدخل في YouTube","TikTok Account Services":"خدمات حساب TikTok","TikTok UK Account - Full Setup":"حساب TikTok بريطاني - إعداد كامل","TikTok UK Monetization Inquiry":"استفسار تحقيق الدخل لحساب TikTok البريطاني",
+"WhatsApp AI Chatbot - Shop / Business":"روبوت محادثة AI لمتجر / شركة على WhatsApp","WhatsApp Auto Reply Bot":"روبوت الرد التلقائي على WhatsApp","WhatsApp Order Bot":"روبوت طلبات WhatsApp","WhatsApp Urdu / Roman AI Assistant":"مساعد AI بالأردية / الرومانية على WhatsApp","WhatsApp Customer Support Bot":"روبوت دعم العملاء على WhatsApp",
+"Telegram AI Chatbot":"روبوت محادثة AI على Telegram","Telegram Auto Post Bot":"روبوت النشر التلقائي على Telegram","Telegram AI Assistant Bot":"روبوت مساعد AI على Telegram","Telegram Shop / Order Bot":"روبوت متجر / طلبات Telegram",
+"Messenger AI Chatbot":"روبوت محادثة AI على Messenger","Messenger Auto Reply + AI":"الرد التلقائي + AI على Messenger","Instagram DM AI Bot":"روبوت AI لرسائل Instagram",
+"Website AI Chatbot":"روبوت محادثة AI للموقع","Website AI Assistant":"مساعد AI للموقع","AI Search Bot":"روبوت بحث AI","AI Booking / Appointment Bot":"روبوت حجز / مواعيد AI",
+"ChatGPT / Gemini setup inquiry":"استفسار إعداد ChatGPT / Gemini","Image generation tools":"أدوات إنشاء الصور","AI video tools":"أدوات فيديو AI","AI voice tools":"أدوات صوت AI","AI content writer tools":"أدوات كتابة محتوى AI","Custom AI tool":"أداة AI مخصصة"
+}}
+const platformLabels={ur:{WhatsApp:"واٹس ایپ",Telegram:"ٹیلیگرام",Messenger:"میسنجر",Website:"ویب سائٹ","AI Tools":"اے آئی ٹولز"},ar:{WhatsApp:"واتساب",Telegram:"تيليجرام",Messenger:"ماسنجر",Website:"الموقع الإلكتروني","AI Tools":"أدوات الذكاء الاصطناعي"}};
+
+const $=id=>document.getElementById(id);
+let currentLang="en";
+function fillOptions(select,items,kind){
+ const previous=select.value;
+ select.innerHTML="";
+ items.forEach(value=>{
+  const option=document.createElement("option");
+  option.value=value;
+  option.textContent=(optionLabels[currentLang] && optionLabels[currentLang][value]) || value;
+  select.appendChild(option);
+ });
+ if(items.includes(previous)) select.value=previous;
+}
+function updateAI(){fillOptions($("aiService"),ai[$("aiPlatform").value]||[],"ai");}
+function update(){const category=$("category").value;fillOptions($("service"),services[category]||[],"service");$("aiBox").classList.toggle("hidden",category!=="AI");if(category==="AI")updateAI();}
+function applyLanguage(lang){
+ currentLang=translations[lang]?lang:"en";
+ const t=translations[currentLang];
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="en"?"ltr":"rtl";
+ document.body.dir=document.documentElement.dir;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(t[key]!==undefined)el.textContent=t[key];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.getAttribute("data-i18n-placeholder");
+  if(t[key]!==undefined)el.placeholder=t[key];
+ });
+ $("language").value=currentLang;
+ // Localize category and AI platform option labels while preserving stable values.
+ [...$("category").options].forEach(o=>{o.textContent=(t.categories&&t.categories[o.value])||categoryLabels[currentLang][o.value]||o.value;});
+ [...$("aiPlatform").options].forEach(o=>{o.textContent=(platformLabels[currentLang]&&platformLabels[currentLang][o.value])||o.value;});
+ document.querySelectorAll(".tile").forEach(tile=>{tile.classList.toggle("active",tile.dataset.cat===$("category").value);});
+ update();
+ try{localStorage.setItem("kkvip-language",currentLang);}catch(e){}
+}
+const categoryLabels={
+ en:{"Social Media":"Social Media","Development":"Development","AI":"AI","Ads":"Ads","Domain":"Domain","Monetization":"Monetization"},
+ ur:{"Social Media":"سوشل میڈیا","Development":"ویب ڈویلپمنٹ","AI":"اے آئی","Ads":"اشتہارات","Domain":"ڈومین","Monetization":"مونیٹائزیشن"},
+ ar:{"Social Media":"وسائل التواصل","Development":"التطوير","AI":"الذكاء الاصطناعي","Ads":"الإعلانات","Domain":"النطاقات","Monetization":"تحقيق الدخل"}
+};
+function makeMessage(kind){
+ const t=translations[currentLang],cat=$("category").value,svc=$("service").value,qty=$("qty").value.trim(),name=$("name").value.trim();
+ if(!qty||!name){alert(t.validation);return null;}
+ const extra=cat==="AI"?"\n"+t.platform+": "+((platformLabels[currentLang]&&platformLabels[currentLang][$ ("aiPlatform").value])||$("aiPlatform").value)+"\n"+t.aiService+": "+((optionLabels[currentLang]&&optionLabels[currentLang][$("aiService").value])||$("aiService").value):"";
+ const msg="Assalam-o-Alaikum KK OFFICIAL VIP!\n\n"+kind+"\n"+t.category+": "+(categoryLabels[currentLang][cat]||cat)+extra+"\n"+t.service+": "+((optionLabels[currentLang]&&optionLabels[currentLang][svc])||svc)+"\n"+t.details+": "+qty+"\n"+t.name+": "+name+"\n"+t.whatsapp+": "+$("phone").value.trim()+"\n"+t.note+": "+$("note").value.trim()+"\n\n"+t.confirm;
+ return encodeURIComponent(msg);
+}
+$("category").addEventListener("change",update);
+$("aiPlatform").addEventListener("change",updateAI);
+document.querySelectorAll(".tile").forEach(tile=>tile.addEventListener("click",()=>{
+ $("category").value=tile.dataset.cat;
+ document.querySelectorAll(".tile").forEach(x=>x.classList.toggle("active",x===tile));
+ update();
+}));
+function choose(serviceName){
+ $("category").value="Monetization";update();$("service").value=serviceName;
+ document.querySelectorAll(".tile").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Monetization"));
+ $("category").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("ukAccount").addEventListener("click",()=>choose("TikTok UK Account - Full Setup"));
+$("ukMonetize").addEventListener("click",()=>choose("TikTok UK Monetization Inquiry"));
+$("order").addEventListener("click",()=>{const msg=makeMessage(translations[currentLang].newOrder);if(msg)window.open("https://wa.me/"+WA+"?text="+msg,"_blank","noopener");});
+$("inquiry").addEventListener("click",()=>{const msg=makeMessage(translations[currentLang].inquiry);if(msg)window.open("https://wa.me/"+WA+"?text="+msg,"_blank","noopener");});
+$("payment").addEventListener("click",()=>window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(translations[currentLang].paymentMessage),"_blank","noopener"));
+$("language").addEventListener("change",e=>applyLanguage(e.target.value));
+update();
+let savedLanguage="en";
+try{savedLanguage=localStorage.getItem("kkvip-language")||"en";}catch(e){}
+applyLanguage(savedLanguage);
+</script>
+</body>
+</html>
